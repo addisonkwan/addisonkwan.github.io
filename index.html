@@ -304,7 +304,7 @@
 
 <!-- Star cursor (desktop only) -->
 <div id="star" aria-hidden="true"><div class="inner"><svg viewBox="0 0 100 100" fill="none" stroke="#c8365e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M43.6 4.4Q55.7 41.8 86.2 42.3Q64.2 54.9 78.3 83.7Q49.7 58.0 28.1 71.9Q37.6 53.8 8.8 42.0Q42.4 42.0 43.6 4.4Z" fill="#fdeef2"/>
+  <path d="M43.6 4.4Q55.7 41.8 86.2 42.3Q64.2 54.9 78.3 83.7Q49.7 58.0 21.7 78.3Q37.6 53.8 8.8 42.0Q42.4 42.0 43.6 4.4Z" fill="#fdeef2"/>
   <g class="face">
     <ellipse class="dot eL" cx="43" cy="49" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/><ellipse class="dot eR" cx="57" cy="49" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/>
     <path class="arc eL" d="M39 48.5Q43 52.5 47 48.5"/><path class="arc eR" d="M53 48.5Q57 52.5 61 48.5"/>
@@ -651,9 +651,9 @@ function pageHTML(p, n) {
     sixteenth:() => '<ellipse cx="12" cy="37" rx="4.8" ry="3.5" transform="rotate(-24 12 37)" fill="currentColor"/><ellipse cx="33" cy="30" rx="4.8" ry="3.5" transform="rotate(-24 33 30)" fill="currentColor"/><path d="M16.2 35.4V14M37.2 28.4V8"/><path d="M16.2 14L37.2 8" stroke-width="2.4"/><path d="M16.2 20L37.2 14" stroke-width="2.4"/>',
     sharp:    () => '<path d="M17 9L15.5 39M28 7L26.5 37M10 20L34 15M9 31L33 26" stroke-width="1.5"/>',
     pair:     () => '<ellipse cx="10" cy="38" rx="4.6" ry="3.4" transform="rotate(-20 10 38)" fill="currentColor"/><path d="M14.2 36.6V16"/><ellipse cx="30" cy="31" rx="4.6" ry="3.4" transform="rotate(-20 30 31)" fill="currentColor"/><path d="M34.2 29.6V7M14.2 16C20 18 28 12 34.2 7"/>',
-    staff:    () => [0, 1, 2, 3].map(i => `<path d="M4 ${22 + i * 5}C40 ${12 + i * 5} 70 ${32 + i * 5} 104 ${22 + i * 5}S130 ${14 + i * 5} 142 ${18 + i * 5}" stroke-width="1"/>`).join('') + '<ellipse cx="62" cy="32" rx="5" ry="3.7" transform="rotate(-22 62 32)" fill="currentColor"/><path d="M66.6 30.4V5C70 8.6 76 9.6 76.6 18"/><ellipse cx="108" cy="22" rx="4.6" ry="3.4" transform="rotate(-22 108 22)" fill="currentColor"/><path d="M112.4 20.6V1"/>'
+    staff:    () => [0, 1, 2, 3].map(i => `<path d="M4 ${30 + i * 4.5}C34 ${6 + i * 4.5} 62 ${58 + i * 4.5} 96 ${30 + i * 4.5}S128 ${4 + i * 4.5} 146 ${24 + i * 4.5}" stroke-width="1"/>`).join('') + '<ellipse cx="54" cy="44" rx="5" ry="3.7" transform="rotate(-22 54 44)" fill="currentColor"/><path d="M58.6 42.4V15C62 18.6 68 19.6 68.6 28"/><ellipse cx="112" cy="23" rx="4.6" ry="3.4" transform="rotate(-22 112 23)" fill="currentColor"/><path d="M116.4 21.6V2"/>'
   };
-  const SZ = { staff: [150, 48], squiggle: [48, 48] };
+  const SZ = { staff: [150, 58], squiggle: [48, 48] };
   const DECOR = [
     ['.hero', 'star',      { top: '5%', left: '5%', s: 54, r: -14 }],
     ['.hero', 'sparkle',   { top: '8%', right: '6%', s: 32, r: 8 }],
