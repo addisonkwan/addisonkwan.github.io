@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addison Kwan — Music Communications &amp; Design</title>
-<meta name="description" content="Addison Kwan is a UC Berkeley student building a career in music communications: marketing, PR, artist relations, booking, and live events, with a design background. Flip through selected editorial spreads.">
+<title>Addison Kwan — Designer &amp; Communicator</title>
+<meta name="description" content="Addison Kwan is a creative, detail-oriented designer and communicator with experience in editorial layout, digital marketing, and event promotion, especially in live music.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -44,24 +44,19 @@
   html.has-eyes, html.has-eyes * { cursor: none !important; }
   #eyes {
     position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none;
-    display: none; gap: 4px; opacity: 0; transition: opacity .25s;
-    will-change: transform;
+    display: none; opacity: 0; transition: opacity .25s; will-change: transform;
   }
-  html.has-eyes #eyes { display: flex; }
-  #eyes .inner { display: flex; gap: 4px; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
-  #eyes.big .inner { transform: scale(1.35); }
+  html.has-eyes #eyes { display: block; }
+  #eyes .inner { display: flex; align-items: center; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+  #eyes.big .inner { transform: scale(1.3); }
   #eyes.down .inner { transform: scale(.85); }
-  .eye {
-    position: relative; width: 20px; height: 22px; border-radius: 50%;
-    background: #fff; border: 2px solid var(--ink);
-    overflow: hidden; transition: transform .09s;
-  }
-  .eye b {
-    position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
-    border-radius: 50%; background: var(--ink); transform: translate(var(--px, 0px), var(--py, 0px));
-  }
-  .eye b::after { content: ''; position: absolute; left: 1.5px; top: 1.5px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
-  #eyes.blink .eye { transform: scaleY(.12); }
+  /* cartoon eyes: thick black outline, white crescent, big pupil. The two eyes touch. */
+  .eye { position: relative; width: 25px; height: 31px; background: #1c1919; transition: scale .09s; }
+  .eye:first-child { border-radius: 52% 48% 50% 50% / 56% 56% 44% 44%; transform: rotate(-6deg); }
+  .eye:last-child { border-radius: 48% 52% 50% 50% / 56% 56% 44% 44%; transform: rotate(5deg); margin-left: -4px; }
+  .eye .w { position: absolute; left: 4px; right: 4px; top: 4px; bottom: 4px; background: #fff; border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%; overflow: hidden; }
+  .eye b { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #1c1919; transform: translate(var(--px, 2px), var(--py, 4px)); }
+  #eyes.blink .eye { scale: 1 .12; }
 
   /* ========= Nav ========= */
   nav { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: rgba(247,242,230,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -188,7 +183,7 @@
   .about { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
   .about .portrait { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: #e9c9bd; transform: rotate(-2deg); }
   .about .portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .about p.big { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; }
+  .about p.big { font-family: var(--serif); font-size: clamp(24px, 3.3vw, 42px); line-height: 1.12; letter-spacing: -.02em; }
 
   /* ========= Services ========= */
   .services { margin-top: 28px; }
@@ -198,6 +193,13 @@
   .svc h3 sup { font-family: var(--sans); font-size: 12px; margin-left: 6px; vertical-align: top; position: relative; top: .5em; }
   .svc:hover h3 { transform: translateX(10px); font-style: italic; }
   .svc p { color: var(--red-d); max-width: 380px; }
+
+  /* ========= Skills ========= */
+  .skill-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; margin-top: 44px; }
+  .skill-groups h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-block; padding: 6px 14px; border: 1.5px solid var(--red); border-radius: 999px; color: var(--red-d); font-size: 15px; transition: background .2s, color .2s, transform .2s; }
+  .chip:hover { background: var(--red); color: var(--bg); transform: translateY(-2px) rotate(-1.5deg); }
 
   /* ========= Listening ========= */
   .scroller { display: flex; gap: 20px; overflow-x: auto; padding: 8px 28px 22px; margin: 36px -28px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--red) transparent; }
@@ -226,6 +228,7 @@
   /* ========= Mobile ========= */
   @media (max-width: 860px) {
     .proc { grid-template-columns: 1fr 1fr; }
+    .skill-groups { grid-template-columns: 1fr 1fr; }
     .about { grid-template-columns: 1fr; }
     .about .portrait { max-width: 340px; }
     footer { grid-template-columns: 1fr 1fr; }
@@ -239,6 +242,7 @@
     .col { gap: 40px; }
     .svc { grid-template-columns: 1fr; gap: 8px; }
     .proc { grid-template-columns: 1fr; }
+    .skill-groups { grid-template-columns: 1fr; }
     .card { min-height: 220px; }
     section { padding: 64px 0; }
     .scroller { padding-left: 18px; padding-right: 18px; margin-left: -18px; margin-right: -18px; }
@@ -253,7 +257,7 @@
 <body>
 
 <!-- Eyes cursor (desktop only) -->
-<div id="eyes" aria-hidden="true"><div class="inner"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>
+<div id="eyes" aria-hidden="true"><div class="inner"><i class="eye"><span class="w"><b></b></span></i><i class="eye"><span class="w"><b></b></span></i></div></div>
 
 <nav>
   <div class="wrap">
@@ -273,17 +277,17 @@
   <header class="hero">
     <div class="wrap">
       <h1>
-        Music Communications
+        Designer &amp; Communicator
         <span class="pic"><img src="https://picsum.photos/seed/addison-hero1/400/260" alt="" onerror="this.style.display='none'"></span>
         <br class="d"><em>crafting</em>
         <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 38c4 8 22 8 26 0"/><path d="M22 23v4M42 23v4"/></svg></span>
-        artist stories<br class="d">
+        stories, layouts<br class="d">
         and
         <span class="pic"><img src="https://picsum.photos/seed/addison-hero2/400/260" alt="" onerror="this.style.display='none'"></span>
-        <em>live moments</em>
+        <em>live-show energy</em>
         <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 39c4 7 22 7 26 0"/><path d="M17 26q4-6 8 0M39 26q4-6 8 0"/></svg></span>
       </h1>
-      <p class="hero-sub">Marketing, PR, artist relations, booking, and live events. I'm a Berkeley student who designs, writes, and plans the moments around the music.</p>
+      <p class="hero-sub">Hi, I'm Addison! I'm a creative, detail-oriented designer and communicator who loves editorial layout, digital marketing, and event promo, and who has been to 100+ live shows and counting.</p>
     </div>
   </header>
 
@@ -291,17 +295,18 @@
   <section id="work">
     <div class="wrap">
       <p class="eyebrow rv">Selected work</p>
-      <h2 class="rv">Campaigns, covers &amp; <em>concerts.</em></h2>
+      <h2 class="rv">Flyers, features &amp; <em>campaigns.</em></h2>
       <div class="work-cols">
         <div class="col">
-          <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/700/930" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-11"><img src="https://picsum.photos/seed/addison-w3/800/800" alt="" onerror="this.style.display='none'"></div><div class="name">DJs &amp; Local Artists <span>Artist branding</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w5/700/875" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 4,000+ students</span></div></a>
+          <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Website Writing <span>Articles &amp; features</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-11"><img src="https://picsum.photos/seed/addison-w3/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">DJs &amp; Local Artists <span>Artist branding</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w4/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Annual Report <span>Print &amp; comms</span></div></a>
         </div>
         <div class="col">
-          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/900/675" alt="" onerror="this.style.display='none'"></div><div class="name">ASUC SUPERB Concerts <span>Promo campaigns</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w4/700/930" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w6/900/675" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Annual Report <span>Print &amp; comms</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w5/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Event Flyers <span>Promo design</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w6/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 4,000+ students</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
         </div>
       </div>
     </div>
@@ -350,7 +355,7 @@
       <div class="portrait rv"><img src="https://picsum.photos/seed/addison-portrait/700/875" alt="Portrait placeholder" onerror="this.style.display='none'"></div>
       <div class="rv">
         <p class="eyebrow">About</p>
-        <p class="big">I'm Addison, a Media Studies and Cognitive Science student at UC Berkeley building a career where music, communications, and design meet. I'm drawn to the behind-the-scenes work that gets people to a show and keeps them fans: marketing, PR, booking, and artist relations. I'm still exploring which path fits best, and I'm excited to learn from the team that will have me.</p>
+        <p class="big">I'm Addison, a Media Studies and Cognitive Science student at UC Berkeley and a creative, detail-oriented designer and communicator with experience in editorial layout, digital marketing, and event promotion. I love bringing design and strategy to live music and artist-facing teams, and I'd happily do the same anywhere a good story needs telling. I've been to over 100 live shows (and counting!), and I'm eager to get hands-on experience behind the scenes, because honestly, the whole industry is just so cool.</p>
       </div>
     </div>
   </section>
@@ -359,23 +364,40 @@
   <section>
     <div class="wrap">
       <h2 class="rv">Where I can <em>help</em></h2>
-      <p class="rv" style="margin-top:18px;max-width:560px;color:var(--red-d);font-size:18px">Open to Summer 2027 internships and assistant roles in marketing, PR, artist relations, booking, and live events.</p>
+      <p class="rv" style="margin-top:18px;max-width:560px;color:var(--red-d);font-size:18px">Open to Summer 2027 internships and assistant roles in marketing, communications, and design, especially across music and entertainment.</p>
       <div class="services">
-        <div class="svc rv"><h3>Marketing &amp; Social <sup>01</sup></h3><p>Campaigns, content calendars, newsletters, and reels that give an artist or event a clear voice.</p></div>
-        <div class="svc rv"><h3>PR &amp; Artist Relations <sup>02</sup></h3><p>Press and outreach copy, event recaps, and the kind of follow-up that builds real relationships.</p></div>
+        <div class="svc rv"><h3>Marketing &amp; Social <sup>01</sup></h3><p>Campaigns, content calendars, newsletters, and reels that give a brand, artist, or event a clear voice.</p></div>
+        <div class="svc rv"><h3>PR &amp; Communications <sup>02</sup></h3><p>Press and outreach copy, website writing, event recaps, and the kind of follow-up that builds real relationships.</p></div>
         <div class="svc rv"><h3>Live Events &amp; Booking <sup>03</sup></h3><p>Promo, onsite coverage, logistics, and cross-team coordination from announcement to load-out.</p></div>
-        <div class="svc rv"><h3>Design &amp; Branding <sup>04</sup></h3><p>Posters, merch, zines, and websites, so the look matches the sound.</p></div>
+        <div class="svc rv"><h3>Design &amp; Branding <sup>04</sup></h3><p>Flyers, posters, merch, zines, and websites, so the look matches the sound.</p></div>
       </div>
     </div>
   </section>
 
   <!-- ============ LISTENING ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow rv">Hard skills</p>
+      <h2 class="rv">My <em>toolbox.</em></h2>
+      <div class="skill-groups">
+        <div class="rv"><h3>Design</h3><div class="chips"><span class="chip">Adobe Illustrator</span><span class="chip">InDesign</span><span class="chip">Photoshop</span><span class="chip">Premiere Pro</span><span class="chip">Video editing</span><span class="chip">Event photography</span></div></div>
+        <div class="rv"><h3>Marketing &amp; Comms</h3><div class="chips"><span class="chip">Copywriting</span><span class="chip">Mailchimp</span><span class="chip">Content calendars</span><span class="chip">Engagement analytics</span><span class="chip">LinkedIn &amp; social</span></div></div>
+        <div class="rv"><h3>Web &amp; Ops</h3><div class="chips"><span class="chip">WordPress</span><span class="chip">Airtable</span><span class="chip">Google Calendar</span><span class="chip">Python</span><span class="chip">AI tools (ChatGPT, Claude)</span></div></div>
+        <div class="rv"><h3>Research</h3><div class="chips"><span class="chip">Survey design</span><span class="chip">Data visualization</span><span class="chip">Competitive benchmarking</span><span class="chip">Focus groups</span></div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="listening">
     <div class="wrap">
       <p class="eyebrow rv">On repeat · indie pop, alt &amp; R&amp;B</p>
       <h2 class="rv">Currently <em>listening.</em></h2>
       <div class="scroller rv" id="albums">
-        <!-- HOW TO EDIT: copy one <a class="album" href="https://open.spotify.com/search/Frankie%20Cosmos" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a1/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Frankie Cosmos</div><div class="a">Open in Spotify →</div></a>
+        <!-- HOW TO EDIT: copy one album block per album or song.
+             1. Change the href to your Spotify link (Spotify > Share > Copy link).
+             2. Change the title and artist text.
+             3. Replace the image src with your cover art (e.g. covers/album1.jpg). -->
+        <a class="album" href="https://open.spotify.com/search/Frankie%20Cosmos" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a1/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Frankie Cosmos</div><div class="a">Open in Spotify →</div></a>
         <a class="album" href="https://open.spotify.com/search/Weyes%20Blood" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a2/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Weyes Blood</div><div class="a">Open in Spotify →</div></a>
         <a class="album" href="https://open.spotify.com/search/Beach%20Fossils" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a3/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Beach Fossils</div><div class="a">Open in Spotify →</div></a>
         <a class="album" href="https://open.spotify.com/search/Mei%20Semones" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a4/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Mei Semones</div><div class="a">Open in Spotify →</div></a>
@@ -394,8 +416,8 @@
   </div>
   <div class="wrap">
     <footer>
-      <div><div class="sig">Addison Kwan</div><p style="margin-top:10px;color:var(--red-d)">Music communications &amp; design.<br>Los Angeles &amp; Bay Area · Open to relocation</p></div>
-      <div><h4>Website</h4><a href="#work">Work</a><a href="#magazine">Magazine</a><a href="#about">About</a></div>
+      <div><div class="sig">Addison Kwan</div><p style="margin-top:10px;color:var(--red-d)">Design &amp; communications.<br>Los Angeles &amp; Bay Area · Open to relocation</p></div>
+      <div><h4>Website</h4><a href="#work">Work</a><a href="#magazine">Magazine</a><a href="#about">About</a><a href="#skills">Skills</a></div>
       <div><h4>Social</h4><a href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">LinkedIn</a></div>
       <div><h4>Legal</h4><a href="#top">© 2026 Addison Kwan</a></div>
     </footer>
@@ -517,13 +539,13 @@ function pageHTML(p, n) {
   function tick() {
     t += 0.016; idle += 0.016;
     x += (mx - x) * 0.22; y += (my - y) * 0.22;
-    eyes.style.transform = `translate(${x - 24}px, ${y - 11}px)`;
+    eyes.style.transform = `translate(${x - 23}px, ${y - 15}px)`;
     let tx = (mx - x), ty = (my - y);
     const d = Math.hypot(tx, ty);
     if (d > 0.5) { const k = Math.min(d / 5, 1) * 3.4; tx = tx / d * k; ty = ty / d * k; } else { tx = 0; ty = 0; }
     if (idle > 2.2) { tx = Math.sin(t * 0.9) * 3; ty = Math.cos(t * 0.7) * 2.4; } // looks around when you stop
     ppx += (tx - ppx) * 0.2; ppy += (ty - ppy) * 0.2;
-    pupils.forEach(p => { p.style.setProperty('--px', ppx.toFixed(2) + 'px'); p.style.setProperty('--py', ppy.toFixed(2) + 'px'); });
+    pupils.forEach(p => { p.style.setProperty('--px', (ppx + 2).toFixed(2) + 'px'); p.style.setProperty('--py', (ppy + 4).toFixed(2) + 'px'); });
     requestAnimationFrame(tick);
   }
   tick();
