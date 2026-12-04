@@ -47,10 +47,11 @@
   html.has-eyes, html.has-eyes * { cursor: none !important; }
   #star { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; display: none; opacity: 0; transition: opacity .25s; will-change: transform; }
   html.has-eyes #star { display: block; }
-  #star .inner { width: 58px; height: 58px; filter: url(#pencil); transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
+  #star .inner { position: relative; width: 58px; height: 58px; transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
   #star.big .inner { transform: scale(1.3); }
   #star.down .inner { transform: scale(.85); }
   #star svg { width: 100%; height: 100%; overflow: visible; }
+  #star svg.ink { position: absolute; inset: 0; filter: url(#pencil); }
   #star .arc { display: none; }
   #star .dot { transform-box: fill-box; transform-origin: center; transition: transform .08s; }
   #star.blink .dot { transform: scaleY(.1); }
@@ -303,8 +304,8 @@
 </defs></svg>
 
 <!-- Star cursor (desktop only) -->
-<div id="star" aria-hidden="true"><div class="inner"><svg viewBox="0 0 100 100" fill="none" stroke="#c8365e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M43.6 4.4Q55.7 41.8 86.2 42.3Q64.2 54.9 78.3 83.7Q49.7 58.0 21.7 78.3Q37.6 53.8 8.8 42.0Q42.4 42.0 43.6 4.4Z" fill="#fdeef2"/>
+<div id="star" aria-hidden="true"><div class="inner"><svg class="base" viewBox="0 0 100 100"><path d="M43.6 4.4Q55.7 41.8 86.2 42.3Q64.2 54.9 78.3 83.7Q49.7 58.0 21.7 78.3Q37.6 53.8 8.8 42.0Q42.4 42.0 43.6 4.4Z" fill="#fdeef2"/></svg><svg class="ink" viewBox="0 0 100 100" fill="none" stroke="#c8365e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M43.6 4.4Q55.7 41.8 86.2 42.3Q64.2 54.9 78.3 83.7Q49.7 58.0 21.7 78.3Q37.6 53.8 8.8 42.0Q42.4 42.0 43.6 4.4Z"/>
   <g class="face">
     <ellipse class="dot eL" cx="43" cy="49" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/><ellipse class="dot eR" cx="57" cy="49" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/>
     <path class="arc eL" d="M39 48.5Q43 52.5 47 48.5"/><path class="arc eR" d="M53 48.5Q57 52.5 61 48.5"/>
