@@ -12,12 +12,15 @@
 <style>
   /* ========= Change your colors here ========= */
   :root {
-    --bg: #f7f2e6;
-    --red: #f21317;
-    --red-d: #d60004;
-    --card: #fffdfc;
-    --ink: #2b0a0a;
-    --grid: rgba(214, 0, 4, .07);
+    --bg: #fbf5ef;
+    --red: #c8365e;       /* raspberry (main accent) */
+    --red-d: #9c2347;     /* deeper raspberry for body text */
+    --pink: #fbe3e8;      /* blush section background */
+    --matcha: #e6ecbd;    /* muted matcha section background */
+    --matcha-d: #8b9a45;  /* matcha accent */
+    --card: #fffafa;
+    --ink: #3a1626;
+    --grid: rgba(200, 54, 94, .075);
     --serif: 'Instrument Serif', 'Times New Roman', serif;
     --sans: 'Instrument Sans', system-ui, sans-serif;
   }
@@ -40,26 +43,19 @@
   img { display: block; max-width: 100%; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-  /* ========= Eyes cursor ========= */
+  /* ========= Star cursor ========= */
   html.has-eyes, html.has-eyes * { cursor: none !important; }
-  #eyes {
-    position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none;
-    display: none; opacity: 0; transition: opacity .25s; will-change: transform;
-  }
-  html.has-eyes #eyes { display: block; }
-  #eyes .inner { display: flex; align-items: center; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
-  #eyes.big .inner { transform: scale(1.3); }
-  #eyes.down .inner { transform: scale(.85); }
-  /* cartoon eyes: thick black outline, white crescent, big pupil. The two eyes touch. */
-  .eye { position: relative; width: 25px; height: 31px; background: #1c1919; transition: scale .09s; }
-  .eye:first-child { border-radius: 52% 48% 50% 50% / 56% 56% 44% 44%; transform: rotate(-6deg); }
-  .eye:last-child { border-radius: 48% 52% 50% 50% / 56% 56% 44% 44%; transform: rotate(5deg); margin-left: -4px; }
-  .eye .w { position: absolute; left: 4px; right: 4px; top: 4px; bottom: 4px; background: #fff; border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%; overflow: hidden; }
-  .eye b { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #1c1919; transform: translate(var(--px, 2px), var(--py, 4px)); }
-  #eyes.blink .eye { scale: 1 .12; }
+  #star { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; display: none; opacity: 0; transition: opacity .25s; will-change: transform; }
+  html.has-eyes #star { display: block; }
+  #star .inner { width: 50px; height: 50px; transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
+  #star.big .inner { transform: scale(1.3); }
+  #star.down .inner { transform: scale(.82); }
+  #star svg { width: 100%; height: 100%; overflow: visible; }
+  #star .se { transform-box: fill-box; transform-origin: center; transition: transform .08s; }
+  #star.blink .se { transform: scaleY(.1); }
 
   /* ========= Nav ========= */
-  nav { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: rgba(247,242,230,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  nav { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: rgba(251,245,239,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .logo { font-family: var(--serif); font-size: 32px; letter-spacing: -.2px; line-height: 1; }
   .pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
@@ -83,13 +79,18 @@
   .hero h1 em { font-style: italic; }
   .hero .pic {
     display: inline-block; width: 1.05em; height: .56em; border-radius: .09em; overflow: hidden;
-    vertical-align: .04em; margin: 0 .06em; background: #e8c7b8;
+    vertical-align: .04em; margin: 0 .06em; background: #f3cdd5;
   }
   .hero .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
   .hero .pic:hover img { transform: scale(1.15) rotate(2deg); }
-  .hero .smile { display: inline-block; width: .62em; height: .62em; vertical-align: -.05em; margin: 0 .06em; transition: transform .4s; }
-  .hero .smile:hover { transform: rotate(-14deg) scale(1.15); }
-  .hero .smile svg { width: 100%; height: 100%; }
+  .hero .doodle { display: inline-block; width: .7em; height: .7em; vertical-align: -.08em; margin: 0 .07em; color: var(--red); }
+  .hero .doodle svg { width: 100%; height: 100%; overflow: visible; }
+  .hero .vinyl svg { animation: spin 9s linear infinite; }
+  .hero .vinyl:hover svg { animation-duration: 1.6s; }
+  .hero .phone:hover svg { animation: ring .55s ease-in-out 3; transform-origin: 50% 80%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero .vinyl svg { animation: none; } }
   .hero-sub { max-width: 560px; margin: 34px auto 0; font-size: 18px; line-height: 1.45; color: var(--red-d); }
   .hero .scroll { margin-top: 44px; font-size: 14px; color: var(--red-d); letter-spacing: .02em; }
 
@@ -100,10 +101,12 @@
   h2 em { font-style: italic; }
 
   /* ========= Work (staggered) ========= */
-  .work-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; align-items: start; }
+  .work-grid { column-count: 3; column-gap: 40px; margin-top: 48px; }
+  .work-grid .proj { break-inside: avoid; margin-bottom: 44px; display: block; }
+  .work-cols { display: grid; }
   .work-cols .col:nth-child(2) { padding-top: 150px; }
   .col { display: flex; flex-direction: column; gap: 64px; }
-  .proj .ph { border-radius: 14px; overflow: hidden; background: #e9c9bd; }
+  .proj .ph { border-radius: 14px; overflow: hidden; background: #f3cdd5; }
   .proj img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
   .proj:hover img { transform: scale(1.06); }
   .proj .name { font-family: var(--serif); font-size: 22px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
@@ -145,7 +148,7 @@
 
   /* page designs */
   .pg { position: absolute; inset: 0; padding: 9% 9% 11%; display: flex; flex-direction: column; font-family: var(--sans); color: var(--ink); }
-  .pg.red { background: var(--red); color: #fbf1e2; }
+  .pg.red { background: var(--red); color: #fff3ef; }
   .pg.photo { padding: 0; }
   .pg.photo img { width: 100%; height: 100%; object-fit: cover; }
   .cap { position: absolute; left: 7%; right: 7%; bottom: 8%; color: #fff; font-size: clamp(9px, 1.15vw, 12px); text-shadow: 0 1px 8px rgba(0,0,0,.45); z-index: 2; }
@@ -157,12 +160,12 @@
   .serif-q { font-family: var(--serif); font-size: clamp(20px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -.01em; }
   .spacer { flex: 1; }
   .mini-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.4fr 1fr; gap: 3%; flex: 1; margin-top: 5%; }
-  .mini-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; background: #e9c9bd; }
+  .mini-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; background: #f3cdd5; }
   .mini-grid img:first-child { grid-column: 1 / 3; }
   .cols2 { column-count: 2; column-gap: 6%; }
   .dropcap::first-letter { float: left; font-family: var(--serif); font-size: 3.4em; line-height: .8; padding: .04em .08em 0 0; color: var(--red); }
   .toc { list-style: none; margin-top: 8%; }
-  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 3.2% 0; border-top: 1px solid rgba(214,0,4,.28); }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 3.2% 0; border-top: 1px solid rgba(156,35,71,.28); }
   .toc li span:first-child { font-family: var(--serif); font-size: clamp(16px, 2.6vw, 32px); color: var(--red); }
   .toc li span:last-child { margin-left: auto; font-size: clamp(8px, 1vw, 11px); letter-spacing: .1em; }
 
@@ -181,14 +184,14 @@
 
   /* ========= About statement ========= */
   .about { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
-  .about .portrait { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: #e9c9bd; transform: rotate(-2deg); }
+  .about .portrait { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: #f3cdd5; transform: rotate(-2deg); }
   .about .portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .about p.big { font-family: var(--serif); font-size: clamp(24px, 3.3vw, 42px); line-height: 1.12; letter-spacing: -.02em; }
+  .about p.big { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 34px); line-height: 1.18; letter-spacing: -.02em; }
 
   /* ========= Services ========= */
   .services { margin-top: 28px; }
-  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 26px 0; border-top: 1.5px solid rgba(214,0,4,.35); align-items: baseline; }
-  .svc:last-child { border-bottom: 1.5px solid rgba(214,0,4,.35); }
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 26px 0; border-top: 1.5px solid rgba(156,35,71,.35); align-items: baseline; }
+  .svc:last-child { border-bottom: 1.5px solid rgba(156,35,71,.35); }
   .svc h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.4vw, 56px); line-height: 1; letter-spacing: -.02em; transition: transform .3s; }
   .svc h3 sup { font-family: var(--sans); font-size: 12px; margin-left: 6px; vertical-align: top; position: relative; top: .5em; }
   .svc:hover h3 { transform: translateX(10px); font-style: italic; }
@@ -204,22 +207,32 @@
   /* ========= Listening ========= */
   .scroller { display: flex; gap: 20px; overflow-x: auto; padding: 8px 28px 22px; margin: 36px -28px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--red) transparent; }
   .album { flex: 0 0 190px; scroll-snap-align: start; }
-  .album .cv { width: 190px; height: 190px; border-radius: 10px; overflow: hidden; background: #e9c9bd; box-shadow: 0 8px 22px rgba(43,10,10,.18); transition: transform .3s, box-shadow .3s; }
+  .album .cv { width: 190px; height: 190px; border-radius: 10px; overflow: hidden; background: #f3cdd5; box-shadow: 0 8px 22px rgba(43,10,10,.18); transition: transform .3s, box-shadow .3s; }
   .album .cv img { width: 100%; height: 100%; object-fit: cover; }
   .album:hover .cv { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 16px 30px rgba(43,10,10,.25); }
   .album .t { font-family: var(--serif); font-size: 21px; margin-top: 12px; line-height: 1.05; }
-  .album .a { font-size: 14px; color: var(--red-d); opacity: .85; }
+  .album .a { font-size: 14px; color: var(--red-d); display: flex; gap: 6px; align-items: center; }
+  .album .arr { display: inline-block; transition: transform .25s; }
+  .album:hover .arr { transform: translate(3px,-3px); }
 
   /* ========= Footer ========= */
   .cta { text-align: center; padding: 100px 0 70px; }
   .cta h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 72px); line-height: 1.06; letter-spacing: -.02em; max-width: 900px; margin: 0 auto 36px; }
   .cta h3 em { font-style: italic; }
+  .cta .bang { display: inline-block; height: 1.02em; width: auto; vertical-align: -.1em; margin-left: .1em; color: var(--red); transform: rotate(9deg); transform-origin: 50% 90%; }
   .cta .pill { font-size: 18px; font-weight: 500; padding: 12px 28px; }
-  footer { border-top: 1.5px solid rgba(214,0,4,.35); padding: 40px 0 56px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; font-size: 15px; }
+  footer { border-top: 1.5px solid rgba(156,35,71,.35); padding: 40px 0 56px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; font-size: 15px; }
   footer h4 { font-weight: 500; font-size: 14px; margin-bottom: 10px; opacity: .75; }
   footer a { display: block; margin-bottom: 6px; color: var(--red-d); }
   footer a:hover { text-decoration: underline; }
   .sig { font-family: var(--serif); font-size: 28px; line-height: 1; }
+
+  /* ========= Section backgrounds ========= */
+  .band-pink { background: var(--pink); }
+  .band-matcha { background: var(--matcha); }
+  .band-matcha .chip { border-color: var(--matcha-d); color: #55601f; }
+  .band-matcha .chip:hover { background: var(--matcha-d); color: #fff; }
+  .band-matcha .eyebrow, .band-matcha .scroller { color: var(--red-d); }
 
   /* ========= Reveal ========= */
   .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -227,6 +240,7 @@
 
   /* ========= Mobile ========= */
   @media (max-width: 860px) {
+    .work-grid { column-count: 2; }
     .proc { grid-template-columns: 1fr 1fr; }
     .skill-groups { grid-template-columns: 1fr 1fr; }
     .about { grid-template-columns: 1fr; }
@@ -237,9 +251,7 @@
     .wrap { padding: 0 18px; }
     nav .logo { font-size: 26px; }
     .pill { padding: 6px 14px; font-size: 14px; }
-    .work-cols { grid-template-columns: 1fr; gap: 40px; }
-    .work-cols .col:nth-child(2) { padding-top: 0; }
-    .col { gap: 40px; }
+    .work-grid { column-count: 1; }
     .svc { grid-template-columns: 1fr; gap: 8px; }
     .proc { grid-template-columns: 1fr; }
     .skill-groups { grid-template-columns: 1fr; }
@@ -256,8 +268,15 @@
 </head>
 <body>
 
-<!-- Eyes cursor (desktop only) -->
-<div id="eyes" aria-hidden="true"><div class="inner"><i class="eye"><span class="w"><b></b></span></i><i class="eye"><span class="w"><b></b></span></i></div></div>
+<!-- Star cursor (desktop only) -->
+<div id="star" aria-hidden="true"><div class="inner"><svg viewBox="0 0 100 100">
+  <path d="M50 4Q54 28 63 38Q82 38 97 37Q80 52 74 62Q76 78 82 95Q64 82 51 76Q34 86 18 93Q25 76 28 62Q14 50 3 38Q24 38 38 37Q46 26 50 4Z" fill="#eef2bf" stroke="#9c2347" stroke-width="2.4" stroke-linejoin="round"/>
+  <g class="face">
+    <ellipse class="se" cx="41" cy="52" rx="2.6" ry="3.3" fill="#5a1d33"/><ellipse class="se" cx="60" cy="52" rx="2.6" ry="3.3" fill="#5a1d33"/>
+    <path d="M45 60Q50.5 65 56 60" fill="none" stroke="#5a1d33" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="#d9808f"><circle cx="34" cy="59" r="1.5"/><circle cx="38.5" cy="62" r="1.5"/><circle cx="33.5" cy="64" r="1.5"/><circle cx="66" cy="59" r="1.5"/><circle cx="61.5" cy="62" r="1.5"/><circle cx="66.5" cy="64" r="1.5"/></g>
+  </g></svg></div></div>
+</div>
 
 <nav>
   <div class="wrap">
@@ -265,6 +284,7 @@
     <div class="pills">
       <a class="pill" href="#work">Work</a>
       <a class="pill" href="#magazine">Magazine</a>
+      <a class="pill" href="#about">About</a>
       <a class="pill" href="#listening">Listening</a>
       <a class="pill" href="#contact">Contact</a>
     </div>
@@ -278,14 +298,14 @@
     <div class="wrap">
       <h1>
         Designer &amp; Communicator
-        <span class="pic"><img src="https://picsum.photos/seed/addison-hero1/400/260" alt="" onerror="this.style.display='none'"></span>
+        
         <br class="d"><em>crafting</em>
-        <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 38c4 8 22 8 26 0"/><path d="M22 23v4M42 23v4"/></svg></span>
+        <span class="doodle vinyl"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4C48 3 61 16 60 32 59 48 47 61 32 60 16 61 3 48 4 32 3 16 16 5 32 4Z" fill="#fbd5dc"/><path d="M32 13C42 12 51 21 50 32" stroke-width="1.5"/><path d="M14 36C15 46 23 52 32 51" stroke-width="1.5"/><path d="M19 23C22 18 26 16 30 15.5" stroke-width="1.5"/><circle cx="32" cy="32" r="9" fill="#e6ecbd"/><circle cx="32" cy="32" r="1.6" fill="currentColor"/></svg></span>
         stories, layouts<br class="d">
         and
         <span class="pic"><img src="https://picsum.photos/seed/addison-hero2/400/260" alt="" onerror="this.style.display='none'"></span>
         <em>live-show energy</em>
-        <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 39c4 7 22 7 26 0"/><path d="M17 26q4-6 8 0M39 26q4-6 8 0"/></svg></span>
+        <span class="doodle phone"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11C28 6 52 22 52 44" stroke="currentColor" stroke-width="12.5"/><circle cx="12" cy="11" r="9.5" fill="currentColor"/><circle cx="52" cy="44" r="9.5" fill="currentColor"/><path d="M12 11C28 6 52 22 52 44" stroke="#fbd5dc" stroke-width="8.6"/><circle cx="12" cy="11" r="7.4" fill="#fbd5dc"/><circle cx="52" cy="44" r="7.4" fill="#fbd5dc"/><g fill="currentColor"><circle cx="9" cy="8.5" r="1"/><circle cx="13" cy="7.2" r="1"/><circle cx="9.5" cy="12.6" r="1"/><circle cx="14" cy="11.4" r="1"/><circle cx="49" cy="41" r="1"/><circle cx="53" cy="40" r="1"/><circle cx="49.5" cy="45.4" r="1"/><circle cx="54" cy="44.4" r="1"/></g><path d="M46 52C45 57 40 54 40 58 40 62 34 58 33 62" stroke="currentColor" stroke-width="2"/><path d="M26 22l-2-3M33 28l-3-2M5 26l3 2" stroke="#8b9a45" stroke-width="2"/></svg></span>
       </h1>
       <p class="hero-sub">Hi, I'm Addison! I'm a creative, detail-oriented designer and communicator who loves editorial layout, digital marketing, and event promo, and who has been to 100+ live shows and counting.</p>
     </div>
@@ -296,24 +316,19 @@
     <div class="wrap">
       <p class="eyebrow rv">Selected work</p>
       <h2 class="rv">Flyers, features &amp; <em>campaigns.</em></h2>
-      <div class="work-cols">
-        <div class="col">
-          <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Website Writing <span>Articles &amp; features</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-11"><img src="https://picsum.photos/seed/addison-w3/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">DJs &amp; Local Artists <span>Artist branding</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w4/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Annual Report <span>Print &amp; comms</span></div></a>
-        </div>
-        <div class="col">
-          <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w5/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Event Flyers <span>Promo design</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w6/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 4,000+ students</span></div></a>
-          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
-        </div>
+      <div class="work-grid">
+        <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w5/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Event Flyers <span>Promo design</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Website Writing <span>Articles &amp; features</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-11"><img src="https://picsum.photos/seed/addison-w6/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 4,000+ students</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w4/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Annual Report <span>Print &amp; comms</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
       </div>
     </div>
   </section>
 
   <!-- ============ MAGAZINE ============ -->
-  <section id="magazine">
+  <section class="band-pink" id="magazine">
     <div class="wrap">
       <div class="mag-head">
         <div>
@@ -336,46 +351,19 @@
     </div>
   </section>
 
-  <!-- ============ PROCESS ============ -->
-  <section>
-    <div class="wrap">
-      <h2 class="rv">Turning artist stories into <em>moments</em> people show up for.</h2>
-      <div class="proc">
-        <div class="card rv"><span class="n">01</span><div><h3>Listen</h3><p>Start with the artist, the audience, and the goal: a release, a show, or a first impression.</p></div></div>
-        <div class="card rv"><span class="n">02</span><div><h3>Plan</h3><p>Campaign timelines, outreach lists, and content calendars so nothing sneaks up on anyone.</p></div></div>
-        <div class="card rv"><span class="n">03</span><div><h3>Create</h3><p>Posters, press copy, socials, newsletters, and merch, all designed and written in one voice.</p></div></div>
-        <div class="card rv"><span class="n">04</span><div><h3>Show up</h3><p>Onsite coverage, coordination, and follow-up that keeps the relationship going after the encore.</p></div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ ABOUT ============ -->
   <section id="about">
     <div class="wrap about">
       <div class="portrait rv"><img src="https://picsum.photos/seed/addison-portrait/700/875" alt="Portrait placeholder" onerror="this.style.display='none'"></div>
       <div class="rv">
         <p class="eyebrow">About</p>
-        <p class="big">I'm Addison, a Media Studies and Cognitive Science student at UC Berkeley and a creative, detail-oriented designer and communicator with experience in editorial layout, digital marketing, and event promotion. I love bringing design and strategy to live music and artist-facing teams, and I'd happily do the same anywhere a good story needs telling. I've been to over 100 live shows (and counting!), and I'm eager to get hands-on experience behind the scenes, because honestly, the whole industry is just so cool.</p>
+        <p class="big">I'm Addison, a Media Studies and Cognitive Science student at UC Berkeley and a creative, detail-oriented designer and communicator with experience in editorial layout, digital marketing, and event promotion. I love bringing design and strategy to live music and artist-facing teams, and I'd happily do the same anywhere a good story needs telling. Live music is where I'm happiest, and I'm looking for hands-on ways to help make the shows, releases, and stories I love actually happen.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ SERVICES ============ -->
-  <section>
-    <div class="wrap">
-      <h2 class="rv">Where I can <em>help</em></h2>
-      <p class="rv" style="margin-top:18px;max-width:560px;color:var(--red-d);font-size:18px">Open to Summer 2027 internships and assistant roles in marketing, communications, and design, especially across music and entertainment.</p>
-      <div class="services">
-        <div class="svc rv"><h3>Marketing &amp; Social <sup>01</sup></h3><p>Campaigns, content calendars, newsletters, and reels that give a brand, artist, or event a clear voice.</p></div>
-        <div class="svc rv"><h3>PR &amp; Communications <sup>02</sup></h3><p>Press and outreach copy, website writing, event recaps, and the kind of follow-up that builds real relationships.</p></div>
-        <div class="svc rv"><h3>Live Events &amp; Booking <sup>03</sup></h3><p>Promo, onsite coverage, logistics, and cross-team coordination from announcement to load-out.</p></div>
-        <div class="svc rv"><h3>Design &amp; Branding <sup>04</sup></h3><p>Flyers, posters, merch, zines, and websites, so the look matches the sound.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LISTENING ============ -->
-  <section id="skills">
+  <!-- ============ SKILLS ============ -->
+  <section class="band-matcha" id="skills">
     <div class="wrap">
       <p class="eyebrow rv">Hard skills</p>
       <h2 class="rv">My <em>toolbox.</em></h2>
@@ -388,21 +376,47 @@
     </div>
   </section>
 
-  <section id="listening">
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
     <div class="wrap">
-      <p class="eyebrow rv">On repeat · indie pop, alt &amp; R&amp;B</p>
+      <h2 class="rv">Where I can <em>help</em></h2>
+      <p class="rv" style="margin-top:18px;max-width:560px;color:var(--red-d);font-size:18px">Open to Summer 2027 internships and assistant roles in marketing, communications, and design, especially across music and entertainment.</p>
+      <div class="services">
+        <div class="svc rv"><h3>Marketing &amp; Social <sup>01</sup></h3><p>Campaigns, content calendars, newsletters, and reels that give a brand, artist, or event a clear voice.</p></div>
+        <div class="svc rv"><h3>PR &amp; Communications <sup>02</sup></h3><p>Press and outreach copy, website writing, event recaps, and the kind of follow-up that builds real relationships.</p></div>
+        <div class="svc rv"><h3>Live Events &amp; Booking <sup>03</sup></h3><p>Promo, onsite coverage, logistics, and cross-team coordination from announcement to load-out.</p></div>
+        <div class="svc rv"><h3>Design &amp; Branding <sup>04</sup></h3><p>Flyers, posters, merch, zines, and websites, so the look matches the sound.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="band-pink" id="process">
+    <div class="wrap">
+      <h2 class="rv">Turning artist stories into <em>moments</em> people show up for.</h2>
+      <div class="proc">
+        <div class="card rv"><span class="n">01</span><div><h3>Listen</h3><p>Start with the artist, the audience, and the goal: a release, a show, or a first impression.</p></div></div>
+        <div class="card rv"><span class="n">02</span><div><h3>Plan</h3><p>Campaign timelines, outreach lists, and content calendars so nothing sneaks up on anyone.</p></div></div>
+        <div class="card rv"><span class="n">03</span><div><h3>Create</h3><p>Posters, press copy, socials, newsletters, and merch, all designed and written in one voice.</p></div></div>
+        <div class="card rv"><span class="n">04</span><div><h3>Show up</h3><p>Onsite coverage, coordination, and follow-up that keeps the relationship going after the encore.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LISTENING ============ -->
+  <section class="band-matcha" id="listening">
+    <div class="wrap">
       <h2 class="rv">Currently <em>listening.</em></h2>
       <div class="scroller rv" id="albums">
         <!-- HOW TO EDIT: copy one album block per album or song.
              1. Change the href to your Spotify link (Spotify > Share > Copy link).
-             2. Change the title and artist text.
+             2. Change the song title (top) and artist (bottom).
              3. Replace the image src with your cover art (e.g. covers/album1.jpg). -->
-        <a class="album" href="https://open.spotify.com/search/Frankie%20Cosmos" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a1/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Frankie Cosmos</div><div class="a">Open in Spotify →</div></a>
-        <a class="album" href="https://open.spotify.com/search/Weyes%20Blood" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a2/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Weyes Blood</div><div class="a">Open in Spotify →</div></a>
-        <a class="album" href="https://open.spotify.com/search/Beach%20Fossils" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a3/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Beach Fossils</div><div class="a">Open in Spotify →</div></a>
-        <a class="album" href="https://open.spotify.com/search/Mei%20Semones" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a4/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Mei Semones</div><div class="a">Open in Spotify →</div></a>
-        <a class="album" href="https://open.spotify.com/search/Yeule" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a5/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Yeule</div><div class="a">Open in Spotify →</div></a>
-        <a class="album" href="https://open.spotify.com/search/Lala%20Lala" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a6/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Lala Lala</div><div class="a">Open in Spotify →</div></a>
+        <a class="album" href="https://open.spotify.com/search/Andromeda%20Weyes%20Blood" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a1/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Andromeda</div><div class="a"><span>Weyes Blood</span><span class="arr">↗</span></div></a>
+        <a class="album" href="https://open.spotify.com/search/Sleep%20Apnea%20Beach%20Fossils" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a2/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Sleep Apnea</div><div class="a"><span>Beach Fossils</span><span class="arr">↗</span></div></a>
+        <a class="album" href="https://open.spotify.com/search/Dumb%20Feelings%20Mei%20Semones" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a3/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Dumb Feelings</div><div class="a"><span>Mei Semones</span><span class="arr">↗</span></div></a>
+        <a class="album" href="https://open.spotify.com/search/Destroyer%20Lala%20Lala" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a4/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Destroyer</div><div class="a"><span>Lala Lala</span><span class="arr">↗</span></div></a>
+        <a class="album" href="https://open.spotify.com/search/Sulky%20Baby%20yeule" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a5/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Sulky Baby</div><div class="a"><span>yeule</span><span class="arr">↗</span></div></a>
       </div>
     </div>
   </section>
@@ -410,7 +424,7 @@
   <!-- ============ CTA / FOOTER ============ -->
   <div class="cta" id="contact">
     <div class="wrap">
-      <h3 class="rv">Let's make something <em>worth showing up for.</em></h3>
+      <h3 class="rv">Let's make something <em>worth showing up for</em><svg class="bang" viewBox="0 0 34 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7C21 19 14 31 17 43"/><circle cx="17" cy="56" r="4.2" fill="currentColor" stroke="none"/><path d="M4 14l-2-6M30 16l3-5M5 33l-3 1.5" stroke-width="3.4" stroke="#8b9a45"/></svg></h3>
       <a class="pill solid rv" href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">Say hello</a>
     </div>
   </div>
@@ -452,7 +466,7 @@ function pageHTML(p, n) {
   switch (p.t) {
     case 'cover': return `<div class="pg red"><div class="k">Editorial portfolio · Vol. 01</div><div style="flex:1;margin:6% 0 7%;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14)"><img src="${img('mag-cover', 600, 700)}" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)" onerror="this.style.display='none'"></div><div class="big-title">Selected<br><em>Spreads</em></div><div style="height:5%"></div><div class="small">Layouts, features &amp; photo essays<br>by Addison Kwan</div></div>`;
     case 'letter': return `<div class="pg"><div class="k" style="color:var(--red-d)">A note from the designer</div><div class="serif-q" style="margin:8% 0 5%;color:var(--red)">Hello, and thanks for flipping through.</div><p class="small">Most of these pages started as posters, zines, and features for live music. I like the part of the industry where a good story, a good layout, and a good lineup all land on the same night.</p><p class="small" style="margin-top:4%">Take your time. The best part of a magazine is that nobody&#39;s rushing you.</p><div class="spacer"></div><div class="serif-q" style="font-size:clamp(16px,2.4vw,30px);color:var(--red)"><em>— Addison</em></div></div>${fol}`;
-    case 'photo': return `<div class="pg photo"><img src="${img(p.src, 800, 1130)}" alt="" onerror="this.style.display='none';this.parentNode.style.background='#d9a89a'"><div class="cap"><b>${p.title}</b>${p.note}</div></div>${fol}`;
+    case 'photo': return `<div class="pg photo"><img src="${img(p.src, 800, 1130)}" alt="" onerror="this.style.display='none';this.parentNode.style.background='#e6a9b8'"><div class="cap"><b>${p.title}</b>${p.note}</div></div>${fol}`;
     case 'quote': return `<div class="pg red" style="justify-content:center"><div class="k">Pull quote</div><div class="serif-q" style="margin:8% 0;font-size:clamp(22px,3.8vw,48px)">“${p.text}”</div><div class="small">${p.who}</div></div>${fol}`;
     case 'grid': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px);margin-top:3%">${p.title}</div><div class="mini-grid">${p.imgs.map(s => `<img src="${img(s, 600, 600)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div></div>${fol}`;
     case 'article': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(30px,5.4vw,66px);margin:4% 0 3%">${p.title}</div><p class="serif-q" style="font-size:clamp(13px,1.9vw,22px);color:var(--ink);margin-bottom:4%">${p.deck}</p><div class="small cols2 dropcap"><p>It started with a single speaker on a windowsill and a rule: no skipping, no shuffle. By the third week the apartment had its own soundtrack, and everyone could tell the time of day by the song that was playing.</p><p style="margin-top:6%">What looks like a playlist is really a diary, each track a small bookmark for a night worth remembering.</p></div></div>${fol}`;
@@ -522,30 +536,31 @@ function pageHTML(p, n) {
   els.forEach(e => io.observe(e));
 })();
 
-/* ---------- Cute eyes cursor ---------- */
+/* ---------- Cute star cursor ---------- */
 (function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const root = document.documentElement, eyes = document.getElementById('eyes');
+  const root = document.documentElement, star = document.getElementById('star');
+  const svg = star.querySelector('svg'), face = star.querySelector('.face');
   root.classList.add('has-eyes');
-  const pupils = eyes.querySelectorAll('.eye b');
-  let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, ppx = 0, ppy = 0, idle = 0, t = 0;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; idle = 0; eyes.style.opacity = 1; }, { passive: true });
-  document.addEventListener('mouseleave', () => eyes.style.opacity = 0);
-  document.addEventListener('mouseenter', () => eyes.style.opacity = 1);
-  addEventListener('pointerdown', () => eyes.classList.add('down'));
-  addEventListener('pointerup', () => eyes.classList.remove('down'));
-  document.addEventListener('mouseover', e => eyes.classList.toggle('big', !!e.target.closest('a, button, .book')));
-  (function blink() { eyes.classList.add('blink'); setTimeout(() => eyes.classList.remove('blink'), 130); setTimeout(blink, 2200 + Math.random() * 3800); })();
+  let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, rot = 0, fx = 0, fy = 0, idle = 0, t = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; idle = 0; star.style.opacity = 1; }, { passive: true });
+  document.addEventListener('mouseleave', () => star.style.opacity = 0);
+  document.addEventListener('mouseenter', () => star.style.opacity = 1);
+  addEventListener('pointerdown', () => star.classList.add('down'));
+  addEventListener('pointerup', () => star.classList.remove('down'));
+  document.addEventListener('mouseover', e => star.classList.toggle('big', !!e.target.closest('a, button, .book, .chip')));
+  (function blink() { star.classList.add('blink'); setTimeout(() => star.classList.remove('blink'), 140); setTimeout(blink, 2500 + Math.random() * 3500); })();
   function tick() {
     t += 0.016; idle += 0.016;
-    x += (mx - x) * 0.22; y += (my - y) * 0.22;
-    eyes.style.transform = `translate(${x - 23}px, ${y - 15}px)`;
-    let tx = (mx - x), ty = (my - y);
-    const d = Math.hypot(tx, ty);
-    if (d > 0.5) { const k = Math.min(d / 5, 1) * 3.4; tx = tx / d * k; ty = ty / d * k; } else { tx = 0; ty = 0; }
-    if (idle > 2.2) { tx = Math.sin(t * 0.9) * 3; ty = Math.cos(t * 0.7) * 2.4; } // looks around when you stop
-    ppx += (tx - ppx) * 0.2; ppy += (ty - ppy) * 0.2;
-    pupils.forEach(p => { p.style.setProperty('--px', (ppx + 2).toFixed(2) + 'px'); p.style.setProperty('--py', (ppy + 4).toFixed(2) + 'px'); });
+    const px = x, py = y;
+    x += (mx - x) * 0.2; y += (my - y) * 0.2;
+    const vx = x - px, vy = y - py;
+    star.style.transform = `translate(${x - 25}px, ${y - 25}px)`;
+    const target = Math.max(-28, Math.min(28, vx * 2.4)) + (idle > 1.5 ? Math.sin(t * 2.2) * 6 : 0);
+    rot += (target - rot) * 0.15;
+    svg.style.rotate = rot.toFixed(2) + 'deg';
+    fx += (Math.max(-3, Math.min(3, vx * 0.7)) - fx) * 0.2; fy += (Math.max(-3, Math.min(3, vy * 0.7)) - fy) * 0.2;
+    face.style.transform = `translate(${fx.toFixed(2)}px, ${fy.toFixed(2)}px)`;
     requestAnimationFrame(tick);
   }
   tick();
