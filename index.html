@@ -124,6 +124,12 @@
   .proj:hover img { transform: scale(1.06); }
   .proj .name { font-family: var(--serif); font-size: 22px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
   .proj .name span { font-family: var(--sans); font-size: 14px; color: var(--red-d); opacity: .8; align-self: center; }
+  .slides { position: relative; }
+  .slides img.sl { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .slides img.sl.on { opacity: 1; }
+  .sdots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
+  .sdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(60,20,40,.25); }
+  .sdots i.on { background: var(--red); box-shadow: 0 0 0 1px #fff; }
   .r-34 { aspect-ratio: 3/4; } .r-43 { aspect-ratio: 4/3; } .r-11 { aspect-ratio: 1/1; } .r-45 { aspect-ratio: 4/5; }
 
   /* ========= Magazine ========= */
@@ -357,10 +363,10 @@
       <h2 class="rv">Flyers, features &amp; <em>campaigns.</em></h2>
       <div class="work-grid">
         <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
-        <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
+        <a class="proj rv" href="#work"><div class="ph r-34 slides"><img class="sl on" src="images/bcnm-ai-disability.jpg" alt="AI & Disability roundtable poster"><img class="sl" src="images/bcnm-building-worlds.jpg" alt="Building Worlds info session flyer" loading="lazy"><img class="sl" src="images/bcnm-storytelling-1.jpg" alt="Digital storytelling social post, slide 1" loading="lazy"><img class="sl" src="images/bcnm-storytelling-2.jpg" alt="Digital storytelling social post, slide 2" loading="lazy"><img class="sl" src="images/bcnm-storytelling-3.jpg" alt="Digital storytelling social post, slide 3" loading="lazy"><img class="sl" src="images/bcnm-storytelling-4.jpg" alt="Digital storytelling social post, slide 4" loading="lazy"><div class="sdots"></div></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
         <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w6/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 9,000+ students</span></div></a>
         <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
-        <a class="proj rv" href="#"><div class="ph r-45"><img src="images/lunar-vacation-poster.jpg" alt="Album poster design for Lunar Vacation" onerror="this.style.display='none'"></div><div class="name">Personal Projects <span>Album posters &amp; side work</span></div></a>
+        <a class="proj rv" href="#"><div class="ph r-45"><img src="images/lunar-vacation-poster.jpg" alt="Album poster design for Lunar Vacation" onerror="this.style.display='none'"></div><div class="name">Personal Projects <span>Personal design projects</span></div></a>
       </div>
     </div>
   </section>
@@ -714,6 +720,17 @@ function pageHTML(p, n) {
     host.insertBefore(el, host.firstChild);
   });
 })();
+
+/* ---------- Work card slideshows ---------- */
+document.querySelectorAll('.slides').forEach(box => {
+  const imgs = [...box.querySelectorAll('img.sl')], dots = box.querySelector('.sdots');
+  imgs.forEach(() => dots.appendChild(document.createElement('i')));
+  let k = 0;
+  const show = (n) => { k = (n + imgs.length) % imgs.length; imgs.forEach((im, j) => im.classList.toggle('on', j === k)); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
+  show(0);
+  let t = setInterval(() => show(k + 1), 3800);
+  box.closest('a').addEventListener('click', e => { e.preventDefault(); show(k + 1); clearInterval(t); t = setInterval(() => show(k + 1), 3800); });
+});
 </script>
 </body>
 </html>
