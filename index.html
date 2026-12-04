@@ -47,12 +47,15 @@
   html.has-eyes, html.has-eyes * { cursor: none !important; }
   #star { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; display: none; opacity: 0; transition: opacity .25s; will-change: transform; }
   html.has-eyes #star { display: block; }
-  #star .inner { width: 58px; height: 58px; transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
+  #star .inner { width: 58px; height: 58px; filter: url(#pencil); transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
   #star.big .inner { transform: scale(1.3); }
-  #star.down .inner { transform: scale(.82); }
+  #star.down .inner { transform: scale(.85); }
   #star svg { width: 100%; height: 100%; overflow: visible; }
-  #star .se { transform-box: fill-box; transform-origin: center; transition: transform .08s; }
-  #star.blink .se { transform: scaleY(.1); }
+  #star .arc { display: none; }
+  #star .dot { transform-box: fill-box; transform-origin: center; transition: transform .08s; }
+  #star.blink .dot { transform: scaleY(.1); }
+  #star.calm .dot, #star.winkR .dot.eR { display: none; }
+  #star.calm .arc, #star.winkR .arc.eR { display: inline; }
 
   /* ========= Nav ========= */
   nav { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: rgba(251,245,239,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -84,6 +87,7 @@
   .hero .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
   .hero .pic:hover img { transform: scale(1.15) rotate(2deg); }
   .hero .doodle { display: inline-block; width: .8em; height: .8em; vertical-align: -.1em; margin: 0 .07em; color: var(--red); }
+  .hero .doodle { filter: url(#pencil); }
   .hero .doodle svg { width: 100%; height: 100%; overflow: visible; }
   .hero .vinyl svg { animation: spin 7s linear infinite; }
   .hero .vinyl:hover svg { animation-duration: 1.4s; }
@@ -223,7 +227,7 @@
   .cta { text-align: center; padding: 100px 0 70px; }
   .cta h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 72px); line-height: 1.06; letter-spacing: -.02em; max-width: 900px; margin: 0 auto 36px; }
   .cta h3 em { font-style: italic; }
-  .cta .bang { display: inline-block; height: 1.02em; width: auto; vertical-align: -.1em; margin-left: .1em; color: var(--red); transform: rotate(9deg); transform-origin: 50% 90%; }
+  .cta .bang { filter: url(#pencil); display: inline-block; height: 1.02em; width: auto; vertical-align: -.1em; margin-left: .1em; color: var(--red); transform: rotate(9deg); transform-origin: 50% 90%; }
   .cta .pill { font-size: 18px; font-weight: 500; padding: 12px 28px; }
   footer { border-top: 1.5px solid rgba(156,35,71,.35); padding: 40px 0 56px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; font-size: 15px; }
   footer h4 { font-weight: 500; font-size: 14px; margin-bottom: 10px; opacity: .75; }
@@ -237,6 +241,14 @@
   .band-matcha .chip { border-color: var(--matcha-d); color: #55601f; }
   .band-matcha .chip:hover { background: var(--matcha-d); color: #fff; }
   .band-matcha .eyebrow, .band-matcha .scroller { color: var(--red-d); }
+
+  /* ========= Doodle sprinkles ========= */
+  section, .hero, .cta { position: relative; overflow-x: clip; }
+  .wrap { position: relative; z-index: 1; }
+  .dd { position: absolute; z-index: 0; pointer-events: none; overflow: visible; color: var(--red); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; filter: url(#pencil); transform: rotate(var(--r, 0deg)); animation: bob 6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+  @keyframes bob { from { transform: rotate(var(--r, 0deg)) translateY(0); } to { transform: rotate(calc(var(--r, 0deg) + 4deg)) translateY(-7px); } }
+  @media (max-width: 760px) { .dd { display: none; } .dd.keep { display: block; opacity: .75; } }
+  @media (prefers-reduced-motion: reduce) { .dd { animation: none; } }
 
   /* ========= Reveal ========= */
   .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -272,17 +284,26 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".72" fill="#c8365e"/></pattern></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".6" fill="#c8365e"/></pattern>
+  <pattern id="dots2" width="4.2" height="4.2" patternUnits="userSpaceOnUse"><circle cx="2.1" cy="2.1" r=".85" fill="#c8365e"/></pattern>
+  <!-- pencil: gentle hand-drawn waver + grainy graphite texture -->
+  <filter id="pencil" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="wobbly"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.95" result="mask"/>
+    <feComposite in="wobbly" in2="mask" operator="in"/>
+  </filter>
+</defs></svg>
 
 <!-- Star cursor (desktop only) -->
-<div id="star" aria-hidden="true"><div class="inner"><svg viewBox="0 0 100 100" fill="none" stroke="#c8365e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <g class="legL" style="transform-origin:44px 68px"><path d="M44 68L43 85"/><ellipse cx="46" cy="89" rx="6.5" ry="3.6" fill="#c8365e" stroke="none"/></g>
-  <g class="legR" style="transform-origin:60px 68px"><path d="M60 68L61 85"/><ellipse cx="63.5" cy="89" rx="6.5" ry="3.6" fill="#c8365e" stroke="none"/></g>
-  <path d="M51 5Q56 22 63 34Q80 33 94 33Q82 45 72 53Q74 66 78 77Q65 69 52 66Q38 71 25 76Q30 64 31 53Q18 44 5 36Q24 36 38 34Q46 22 51 5Z" fill="#fdeef2"/>
+<div id="star" aria-hidden="true"><div class="inner"><svg viewBox="0 0 100 100" fill="none" stroke="#c8365e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 8L62.3 35 91.8 38.4 70 58.5 75.8 87.6 50 73 24.2 87.6 30 58.5 8.2 38.4 37.7 35Z" fill="#fdeef2"/>
   <g class="face">
-    <circle class="se" cx="44" cy="46" r="2.5" fill="#c8365e" stroke="none"/><circle class="se" cx="60" cy="46" r="2.5" fill="#c8365e" stroke="none"/>
-    <path d="M47.5 53Q52 58 56.5 53" stroke-width="2.3"/>
-    <g fill="#c8365e" stroke="none"><circle cx="38" cy="53" r="1.1"/><circle cx="41" cy="56.5" r="1.1"/><circle cx="66" cy="53" r="1.1"/><circle cx="63" cy="56.5" r="1.1"/></g>
+    <ellipse class="dot eL" cx="43" cy="55" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/><ellipse class="dot eR" cx="57" cy="55" rx="1.9" ry="2.7" fill="#c8365e" stroke="none"/>
+    <path class="arc eL" d="M39 54.5Q43 58.5 47 54.5"/><path class="arc eR" d="M53 54.5Q57 58.5 61 54.5"/>
+    <path d="M46.5 62Q50 65.5 53.5 62"/>
   </g></svg></div></div>
 </div>
 
@@ -308,12 +329,12 @@
         Designer &amp; Communicator
         
         <br class="d"><em>crafting</em>
-        <span class="doodle vinyl"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28.5" fill="#fdeef2"/><circle cx="32" cy="32" r="21" stroke-width="1.2"/><circle cx="32" cy="32" r="15" stroke-width="1.2"/><path d="M9.3 21.4A25 25 0 0 1 17.7 11.5M54.7 42.6A25 25 0 0 1 46.3 52.5" stroke-width="1.7"/><circle cx="32" cy="32" r="8" fill="currentColor" fill-opacity=".18"/><circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none"/></svg></span>
+        <span class="doodle vinyl"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="29" fill="#fdeef2"/><circle cx="32" cy="32" r="22" stroke-width=".8"/><circle cx="32" cy="32" r="16.5" stroke-width=".8"/><path d="M8.9 21.2A25.5 25.5 0 0 1 17.4 11.1M55.1 42.8A25.5 25.5 0 0 1 46.6 52.9" stroke-width="1.2"/><circle cx="32" cy="32" r="8.5" fill="currentColor" fill-opacity=".14"/><circle cx="32" cy="32" r="1.5" fill="currentColor" stroke="none"/></svg></span>
         stories, layouts<br class="d">
         and
         <span class="pic"><img src="https://picsum.photos/seed/addison-hero2/400/260" alt="" onerror="this.style.display='none'"></span>
         <em>live-show energy</em>
-        <span class="doodle phone"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="snd"><path d="M5 9L1 5"/><path d="M3 15L-2 15"/><path d="M10 3L9 -2"/></g><g class="hs"><path d="M18 15C15 34 30 47 49 47" stroke-width="9.6"/><path d="M18 15C15 34 30 47 49 47" stroke="#fdeef2" stroke-width="6"/><path d="M18 15C15 34 30 47 49 47" stroke="url(#dots)" stroke-width="6"/><ellipse cx="18" cy="13" rx="12" ry="7" transform="rotate(-14 18 13)" fill="#fdeef2"/><ellipse cx="50" cy="47" rx="7" ry="12" transform="rotate(-14 50 47)" fill="#fdeef2"/><g fill="currentColor" stroke="none"><circle cx="13" cy="12" r="1.2"/><circle cx="18" cy="10.6" r="1.2"/><circle cx="23" cy="9.4" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/><circle cx="21.5" cy="14.6" r="1.2"/><circle cx="47" cy="41" r="1.2"/><circle cx="52" cy="40" r="1.2"/><circle cx="47.5" cy="46" r="1.2"/><circle cx="52.5" cy="45" r="1.2"/><circle cx="48" cy="51" r="1.2"/></g><path d="M31 51C27 58 37 62 38 56 39 50 30 53 32 60 34 66 42 66 46 62"/></g></svg></span>
+        <span class="doodle phone"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g class="snd" stroke-width="1.4"><path d="M5 9L1 5"/><path d="M3 15L-2 15"/><path d="M10 3L9 -2"/></g><g class="hs"><path d="M18 15C15 34 30 47 49 47" stroke-width="8.2"/><path d="M18 15C15 34 30 47 49 47" stroke="#fdeef2" stroke-width="6.6"/><path d="M18 15C15 34 30 47 49 47" stroke="url(#dots)" stroke-width="6.6"/><ellipse cx="18" cy="13" rx="12" ry="7" transform="rotate(-14 18 13)" fill="#fdeef2"/><ellipse cx="50" cy="47" rx="7" ry="12" transform="rotate(-14 50 47)" fill="#fdeef2"/><g fill="currentColor" stroke="none"><circle cx="13" cy="12" r="1"/><circle cx="18" cy="10.6" r="1"/><circle cx="23" cy="9.4" r="1"/><circle cx="16.5" cy="16" r="1"/><circle cx="21.5" cy="14.6" r="1"/><circle cx="47" cy="41" r="1"/><circle cx="52" cy="40" r="1"/><circle cx="47.5" cy="46" r="1"/><circle cx="52.5" cy="45" r="1"/><circle cx="48" cy="51" r="1"/></g><path d="M31 51C27 58 37 62 38 56 39 50 30 53 32 60 34 66 42 66 46 62"/></g></svg></span>
       </h1>
       <p class="hero-sub">Hi, I'm Addison! I'm a creative, detail-oriented designer and communicator who loves editorial layout, digital marketing, and event promo, and who has been to 100+ live shows and counting.</p>
     </div>
@@ -431,7 +452,7 @@
   <!-- ============ CTA / FOOTER ============ -->
   <div class="cta" id="contact">
     <div class="wrap">
-      <h3 class="rv">Let's make something <em>worth showing up for</em><svg class="bang" viewBox="0 0 34 64" fill="#fdeef2" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6C26 6 28 14 26 24 25 32 21 42 17 44 13 42 9 32 8 24 6 14 8 6 17 6Z"/><circle cx="17" cy="55" r="5"/></svg></h3>
+      <h3 class="rv">Let's make something <em>worth showing up for</em><svg class="bang" viewBox="0 0 34 64" fill="#fdeef2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6C26 6 28 14 26 24 25 32 21 42 17 44 13 42 9 32 8 24 6 14 8 6 17 6Z"/><circle cx="17" cy="55" r="4.6"/></svg></h3>
       <a class="pill solid rv" href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">Say hello</a>
     </div>
   </div>
@@ -547,28 +568,28 @@ function pageHTML(p, n) {
 (function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const root = document.documentElement, star = document.getElementById('star');
-  const svg = star.querySelector('svg'), face = star.querySelector('.face'), legL = star.querySelector('.legL'), legR = star.querySelector('.legR');
-  let phase = 0, amp = 0;
+  const svg = star.querySelector('svg'), face = star.querySelector('.face');
   root.classList.add('has-eyes');
-  let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, rot = 0, fx = 0, fy = 0, idle = 0, t = 0;
+  let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, rot = 0, fx = 0, fy = 0, idle = 0, t = 0, hovering = false, ft;
+  function express(cls, ms) { star.classList.add(cls); clearTimeout(ft); ft = setTimeout(() => { if (!(cls === 'calm' && hovering)) star.classList.remove(cls); }, ms); }
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; idle = 0; star.style.opacity = 1; }, { passive: true });
   document.addEventListener('mouseleave', () => star.style.opacity = 0);
   document.addEventListener('mouseenter', () => star.style.opacity = 1);
-  addEventListener('pointerdown', () => star.classList.add('down'));
+  addEventListener('pointerdown', () => { star.classList.add('down'); express('winkR', 500); });
   addEventListener('pointerup', () => star.classList.remove('down'));
-  document.addEventListener('mouseover', e => star.classList.toggle('big', !!e.target.closest('a, button, .book, .chip')));
+  document.addEventListener('mouseover', e => {
+    hovering = !!e.target.closest('a, button, .book, .chip');
+    star.classList.toggle('big', hovering); star.classList.toggle('calm', hovering);
+  });
   (function blink() { star.classList.add('blink'); setTimeout(() => star.classList.remove('blink'), 140); setTimeout(blink, 2500 + Math.random() * 3500); })();
+  (function mood() { if (!hovering) express(Math.random() < .65 ? 'winkR' : 'calm', 1000); setTimeout(mood, 4500 + Math.random() * 4500); })();
   function tick() {
     t += 0.016; idle += 0.016;
     const px = x, py = y;
     x += (mx - x) * 0.2; y += (my - y) * 0.2;
     const vx = x - px, vy = y - py;
-    star.style.transform = `translate(${x - 30}px, ${y - 28}px)`;
-    const sp = Math.hypot(vx, vy);
-    phase += sp * 0.12 + 0.02; amp += (Math.min(1, sp / 5) * 30 - amp) * 0.2;
-    legL.style.transform = `rotate(${(Math.sin(phase) * amp).toFixed(1)}deg)`;
-    legR.style.transform = `rotate(${(-Math.sin(phase) * amp).toFixed(1)}deg)`;
-    const target = Math.max(-28, Math.min(28, vx * 2.4)) + (idle > 1.5 ? Math.sin(t * 2.2) * 6 : 0);
+    star.style.transform = `translate(${x - 29}px, ${y - 29}px)`;
+    const target = Math.max(-26, Math.min(26, vx * 2.2)) + (idle > 1.5 ? Math.sin(t * 2.2) * 6 : 0);
     rot += (target - rot) * 0.15;
     svg.style.rotate = rot.toFixed(2) + 'deg';
     fx += (Math.max(-3, Math.min(3, vx * 0.7)) - fx) * 0.2; fy += (Math.max(-3, Math.min(3, vy * 0.7)) - fy) * 0.2;
@@ -576,6 +597,69 @@ function pageHTML(p, n) {
     requestAnimationFrame(tick);
   }
   tick();
+})();
+
+/* ---------- Doodle sprinkles (edit positions in DECOR) ---------- */
+(function () {
+  const STAR = 'M24 6L28.9 18.2 42.1 19.1 32 27.6 35.2 40.4 24 33.4 12.8 40.4 16 27.6 5.9 19.1 19.1 18.2Z';
+  const NOTES = '<ellipse cx="13" cy="36" rx="5.2" ry="3.8" transform="rotate(-22 13 36)" fill="currentColor"/><ellipse cx="31" cy="32" rx="5.2" ry="3.8" transform="rotate(-22 31 32)" fill="currentColor"/><path d="M17.6 34.4V12M35.6 30.4V8"/><path d="M17.6 12L35.6 8V13.5L17.6 17.5Z" fill="currentColor"/>';
+  const wave = (i) => `<path d="M4 ${28 + i * 4.5}C40 ${16 + i * 4.5} 70 ${44 + i * 4.5} 104 ${30 + i * 4.5}S140 ${18 + i * 4.5} 156 ${22 + i * 4.5}" stroke-width="1"/>`;
+  const SPR = {
+    star:    { w: 48, h: 48, b: `<path d="${STAR}"/>` },
+    starDots:{ w: 48, h: 48, b: `<path d="${STAR}" fill="url(#dots2)"/>` },
+    spiral:  { w: 48, h: 48, b: `<path d="${STAR}"/><path d="M24 25C25.6 25 26.2 26.7 25.2 27.8 23.6 29.4 20.8 27.8 21.4 25.1 22 22.2 26 21.8 27.6 24.6" stroke-width="1.1"/>` },
+    sparkle: { w: 48, h: 48, b: '<path d="M24 5Q25.6 22.4 43 24Q25.6 25.6 24 43Q22.4 25.6 5 24Q22.4 22.4 24 5Z" fill="currentColor"/>' },
+    burst:   { w: 48, h: 48, b: '<path d="M24 7V16M24 32V41M7 24H16M32 24H41M12.5 12.5L18.5 18.5M29.5 29.5L35.5 35.5M35.5 12.5L29.5 18.5M18.5 29.5L12.5 35.5" stroke-width="1.2"/>' },
+    note:    { w: 48, h: 48, b: '<ellipse cx="17" cy="35" rx="5.4" ry="4" transform="rotate(-22 17 35)" fill="currentColor"/><path d="M21.6 33.4V9C25 12.5 31 13.5 31.5 22"/>' },
+    notes:   { w: 48, h: 48, b: NOTES },
+    dots:    { w: 48, h: 48, b: '<circle cx="12" cy="14" r="3.2"/><circle cx="35" cy="31" r="1.7" fill="currentColor"/><path d="M33 10L39 16M39 10L33 16M36 8.5V17.5" stroke-width="1.1"/><circle cx="14" cy="36" r="1.2" fill="currentColor"/>' },
+    stars3:  { w: 96, h: 48, b: `<g transform="translate(-6 0)"><path d="${STAR}" transform="translate(0 6) scale(.8)"/></g><path d="${STAR}" transform="translate(30 0) scale(.9)"/><path d="${STAR}" transform="translate(58 8) scale(.8)"/>` },
+    staff:   { w: 160, h: 70, b: [0, 1, 2, 3].map(wave).join('') + `<g transform="translate(46 -2) scale(.95)">${NOTES}</g><path d="${STAR}" transform="translate(104 -2) scale(.5)" fill="currentColor"/><path d="${STAR}" transform="translate(122 20) scale(.45)" fill="currentColor"/><circle cx="96" cy="8" r="2" stroke-width="1"/><circle cx="140" cy="46" r="1.4" fill="currentColor"/>` }
+  };
+  const DECOR = [
+    ['.hero', 'star',     { top: '5%', left: '5%',  s: 54, r: -14 }],
+    ['.hero', 'sparkle',  { top: '8%', right: '6%', s: 32, r: 8 }],
+    ['.hero', 'notes',    { bottom: '13%', left: '10%', s: 56, r: -8 }],
+    ['.hero', 'spiral',   { bottom: '17%', right: '8%', s: 58, r: 12 }],
+    ['.hero', 'dots',     { top: '47%', left: '3%', s: 34, r: 0, keep: 1 }],
+    ['#work', 'sparkle',  { top: '6%', right: '7%', s: 34, r: -6 }],
+    ['#work', 'note',     { top: '3%', right: '13%', s: 42, r: 10, keep: 1 }],
+    ['#work', 'stars3',   { bottom: '1%', right: '4%', s: 110, r: -4 }],
+    ['#magazine', 'staff',    { top: '5%', right: '4%', s: 240, r: -3 }],
+    ['#magazine', 'starDots', { bottom: '6%', left: '4%', s: 60, r: 10 }],
+    ['#magazine', 'sparkle',  { bottom: '8%', right: '7%', s: 30, r: 0 }],
+    ['#about', 'starDots', { top: '6%', right: '5%', s: 62, r: 14 }],
+    ['#about', 'note',     { bottom: '5%', right: '9%', s: 46, r: -10, keep: 1 }],
+    ['#about', 'dots',     { bottom: '9%', left: '5%', s: 36, r: 0 }],
+    ['#skills', 'star',    { top: '7%', right: '7%', s: 52, r: -10 }],
+    ['#skills', 'burst',   { top: '15%', right: '15%', s: 36, r: 0 }],
+    ['#skills', 'notes',   { bottom: '6%', right: '5%', s: 50, r: 8 }],
+    ['#services', 'spiral',  { top: '6%', right: '8%', s: 58, r: 8 }],
+    ['#services', 'sparkle', { top: '16%', right: '18%', s: 28, r: 0 }],
+    ['#process', 'sparkle', { top: '8%', right: '7%', s: 36, r: 10 }],
+    ['#process', 'notes',   { bottom: '5%', left: '4%', s: 48, r: -6 }],
+    ['#process', 'stars3',  { top: '6%', right: '16%', s: 96, r: 4 }],
+    ['#listening', 'staff', { top: '5%', right: '4%', s: 270, r: -2 }],
+    ['#listening', 'star',  { bottom: '5%', right: '6%', s: 44, r: 12 }],
+    ['#listening', 'dots',  { bottom: '8%', left: '4%', s: 34, r: 0 }],
+    ['.cta', 'star',    { top: '14%', left: '12%', s: 48, r: -12 }],
+    ['.cta', 'notes',   { top: '20%', right: '12%', s: 54, r: 8 }],
+    ['.cta', 'sparkle', { bottom: '24%', left: '21%', s: 28, r: 0 }],
+    ['.cta', 'spiral',  { bottom: '22%', right: '18%', s: 46, r: -8, keep: 1 }]
+  ];
+  DECOR.forEach(([sel, name, o], n) => {
+    const host = document.querySelector(sel), d = SPR[name];
+    if (!host || !d) return;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('viewBox', `-2 -2 ${d.w + 4} ${d.h + 4}`);
+    el.setAttribute('width', o.s); el.setAttribute('height', Math.round(o.s * (d.h + 4) / (d.w + 4)));
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('class', 'dd' + (o.keep ? ' keep' : ''));
+    ['top', 'bottom', 'left', 'right'].forEach(k => { if (o[k]) el.style[k] = o[k]; });
+    el.style.setProperty('--r', (o.r || 0) + 'deg'); el.style.setProperty('--d', (-(n * 1.7) % 6).toFixed(1) + 's');
+    el.innerHTML = d.b;
+    host.insertBefore(el, host.firstChild);
+  });
 })();
 </script>
 </body>
