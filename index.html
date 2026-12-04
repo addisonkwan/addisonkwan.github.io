@@ -3,133 +3,532 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addison Kwan</title>
-<meta name="description" content="Addison Kwan — designer, storyteller, and music lover studying Media Studies and Cognitive Science at UC Berkeley.">
+<title>Addison Kwan — Editorial Designer</title>
+<meta name="description" content="Addison Kwan is an editorial and web designer studying Media Studies and Cognitive Science at UC Berkeley. Flip through selected magazine spreads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
 <style>
-  /* ---- Change your colors here ---- */
+  /* ========= Change your colors here ========= */
   :root {
-    --bg: #fbf6ef;
-    --ink: #2a2320;
-    --muted: #7a6d65;
-    --accent: #c4552d;
-    --card: #f1e7da;
-    --line: #e4d6c5;
+    --bg: #f7f2e6;
+    --red: #f21317;
+    --red-d: #d60004;
+    --card: #fffdfc;
+    --ink: #2b0a0a;
+    --grid: rgba(214, 0, 4, .07);
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 16px/1.6 'Inter', system-ui, sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--red);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
-  nav .logo { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; text-decoration: none; }
-  nav .links a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
-  nav .links a:hover { color: var(--accent); }
+  /* ========= Eyes cursor ========= */
+  html.has-eyes, html.has-eyes * { cursor: none !important; }
+  #eyes {
+    position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none;
+    display: none; gap: 4px; opacity: 0; transition: opacity .25s;
+    will-change: transform;
+  }
+  html.has-eyes #eyes { display: flex; }
+  #eyes .inner { display: flex; gap: 4px; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+  #eyes.big .inner { transform: scale(1.35); }
+  #eyes.down .inner { transform: scale(.85); }
+  .eye {
+    position: relative; width: 20px; height: 22px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--ink);
+    overflow: hidden; transition: transform .09s;
+  }
+  .eye b {
+    position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%; background: var(--ink); transform: translate(var(--px, 0px), var(--py, 0px));
+  }
+  .eye b::after { content: ''; position: absolute; left: 1.5px; top: 1.5px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+  #eyes.blink .eye { transform: scaleY(.12); }
 
-  header.hero { padding: 72px 0 56px; }
-  .hero h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -0.02em; }
-  .hero h1 em { color: var(--accent); font-style: italic; }
-  .hero p { margin-top: 22px; max-width: 540px; color: var(--muted); font-size: 18px; }
+  /* ========= Nav ========= */
+  nav { position: sticky; top: 0; z-index: 1000; padding: 14px 0; background: rgba(247,242,230,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { font-family: var(--serif); font-size: 32px; letter-spacing: -.2px; line-height: 1; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill {
+    display: inline-block; padding: 8px 20px; border: 1.5px solid var(--red); border-radius: 999px;
+    color: var(--red-d); font-size: 16px; background: transparent; transition: background .2s, color .2s, transform .2s;
+    font-family: var(--sans); cursor: pointer;
+  }
+  .pill:hover { background: var(--red); color: var(--bg); transform: translateY(-1px); }
+  .pill.solid { background: var(--red); color: var(--bg); }
+  .pill.solid:hover { background: var(--red-d); }
 
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px; margin-bottom: 8px; }
-  .sub { color: var(--muted); margin-bottom: 28px; }
+  /* ========= Hero ========= */
+  .hero { min-height: 82vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 0 80px; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400; color: var(--red);
+    font-size: clamp(44px, 9vw, 104px); line-height: 1.05; letter-spacing: -.03em; max-width: 1180px;
+  }
+  .d { display: inline; }
+  @media (max-width: 900px) { .d { display: none; } }
+  .hero h1 em { font-style: italic; }
+  .hero .pic {
+    display: inline-block; width: 1.05em; height: .56em; border-radius: .09em; overflow: hidden;
+    vertical-align: .04em; margin: 0 .06em; background: #e8c7b8;
+  }
+  .hero .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .hero .pic:hover img { transform: scale(1.15) rotate(2deg); }
+  .hero .smile { display: inline-block; width: .62em; height: .62em; vertical-align: -.05em; margin: 0 .06em; transition: transform .4s; }
+  .hero .smile:hover { transform: rotate(-14deg) scale(1.15); }
+  .hero .smile svg { width: 100%; height: 100%; }
+  .hero .scroll { margin-top: 44px; font-size: 14px; color: var(--red-d); letter-spacing: .02em; }
 
-  .work { display: grid; gap: 14px; }
-  .work a { display: block; padding: 20px 22px; background: var(--card); border-radius: 14px; text-decoration: none; transition: transform .15s; }
-  .work a:hover { transform: translateY(-2px); }
-  .work b { display: block; font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; }
-  .work span { color: var(--muted); font-size: 15px; }
+  /* ========= Section basics ========= */
+  section { padding: 90px 0; }
+  .eyebrow { font-size: 14px; color: var(--red-d); margin-bottom: 14px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7.5vw, 96px); line-height: 1.02; letter-spacing: -.02em; color: var(--red); }
+  h2 em { font-style: italic; }
 
-  /* ---- Now playing scroller ---- */
-  .scroller { display: flex; gap: 18px; overflow-x: auto; padding: 4px 24px 18px; margin: 0 -24px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
-  .album { flex: 0 0 168px; scroll-snap-align: start; text-decoration: none; }
-  .cover { width: 168px; height: 168px; border-radius: 10px; display: flex; align-items: flex-end; padding: 12px; color: #fff; font-family: 'Fraunces', serif; font-size: 15px; line-height: 1.2; box-shadow: 0 6px 18px rgba(42,35,32,.18); transition: transform .2s, box-shadow .2s; overflow: hidden; }
-  .cover img { width: 100%; height: 100%; object-fit: cover; margin: -12px; width: calc(100% + 24px); height: calc(100% + 24px); max-width: none; }
-  .album:hover .cover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 12px 24px rgba(42,35,32,.25); }
-  .album .t { margin-top: 12px; font-weight: 600; font-size: 14px; line-height: 1.3; }
-  .album .a { color: var(--muted); font-size: 13px; }
-  .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  /* ========= Work (staggered) ========= */
+  .work-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; align-items: start; }
+  .work-cols .col:nth-child(2) { padding-top: 150px; }
+  .col { display: flex; flex-direction: column; gap: 64px; }
+  .proj .ph { border-radius: 14px; overflow: hidden; background: #e9c9bd; }
+  .proj img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover img { transform: scale(1.06); }
+  .proj .name { font-family: var(--serif); font-size: 22px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
+  .proj .name span { font-family: var(--sans); font-size: 14px; color: var(--red-d); opacity: .8; align-self: center; }
+  .r-34 { aspect-ratio: 3/4; } .r-43 { aspect-ratio: 4/3; } .r-11 { aspect-ratio: 1/1; } .r-45 { aspect-ratio: 4/5; }
 
-  footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  footer a { color: var(--accent); }
+  /* ========= Magazine ========= */
+  #magazine { padding-top: 60px; }
+  .mag-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .mag-head p { max-width: 340px; color: var(--red-d); }
+  .stage { position: relative; z-index: 1; margin: 56px auto 0; perspective: 2400px; width: min(1000px, 94vw); overflow-x: clip; padding-bottom: 40px; }
+  .book {
+    position: relative; width: 100%; aspect-ratio: 1.42 / 1; transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.645,.045,.355,1);
+    transform: translateX(-25%); user-select: none; -webkit-user-select: none; touch-action: pan-y;
+  }
+  .book.mid { transform: translateX(0); }
+  .book.end { transform: translateX(25%); }
+  .book::before { /* soft table shadow */
+    content: ''; position: absolute; left: 4%; right: 4%; bottom: -26px; height: 36px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(43,10,10,.28), transparent 70%); filter: blur(6px);
+  }
+  .leaf {
+    position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+    transform-origin: left center; transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.645,.045,.355,1);
+  }
+  .leaf.flipped { transform: rotateY(-180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; background: #fbf7ee; }
+  .face.back { transform: rotateY(180deg); }
+  .face.front { border-radius: 0 6px 6px 0; }
+  .face.back { border-radius: 6px 0 0 6px; }
+  .face.front::after, .face.back::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .face.front::after { background: linear-gradient(90deg, rgba(43,10,10,.28), rgba(43,10,10,.05) 7%, transparent 16%); }
+  .face.back::after { background: linear-gradient(270deg, rgba(43,10,10,.28), rgba(43,10,10,.05) 7%, transparent 16%); }
+  .folio { position: absolute; bottom: 4.5%; font-size: 11px; letter-spacing: .08em; color: var(--red-d); z-index: 2; }
+  .front .folio { right: 7%; } .back .folio { left: 7%; }
+  .on-photo .folio, .red .folio { color: #fff; }
+
+  /* page designs */
+  .pg { position: absolute; inset: 0; padding: 9% 9% 11%; display: flex; flex-direction: column; font-family: var(--sans); color: var(--ink); }
+  .pg.red { background: var(--red); color: #fbf1e2; }
+  .pg.photo { padding: 0; }
+  .pg.photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cap { position: absolute; left: 7%; right: 7%; bottom: 8%; color: #fff; font-size: clamp(9px, 1.15vw, 12px); text-shadow: 0 1px 8px rgba(0,0,0,.45); z-index: 2; }
+  .cap b { font-family: var(--serif); font-weight: 400; font-size: clamp(16px, 2.4vw, 26px); display: block; line-height: 1.05; margin-bottom: 4px; }
+  .k { font-size: clamp(8px, 1vw, 11px); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+  .big-title { font-family: var(--serif); font-size: clamp(34px, 6.4vw, 78px); line-height: .92; letter-spacing: -.03em; font-weight: 400; }
+  .big-title em { font-style: italic; }
+  .small { font-size: clamp(8.5px, 1.05vw, 12.5px); line-height: 1.55; }
+  .serif-q { font-family: var(--serif); font-size: clamp(20px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -.01em; }
+  .spacer { flex: 1; }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.4fr 1fr; gap: 3%; flex: 1; margin-top: 5%; }
+  .mini-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; background: #e9c9bd; }
+  .mini-grid img:first-child { grid-column: 1 / 3; }
+  .cols2 { column-count: 2; column-gap: 6%; }
+  .dropcap::first-letter { float: left; font-family: var(--serif); font-size: 3.4em; line-height: .8; padding: .04em .08em 0 0; color: var(--red); }
+  .toc { list-style: none; margin-top: 8%; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 3.2% 0; border-top: 1px solid rgba(214,0,4,.28); }
+  .toc li span:first-child { font-family: var(--serif); font-size: clamp(16px, 2.6vw, 32px); color: var(--red); }
+  .toc li span:last-child { margin-left: auto; font-size: clamp(8px, 1vw, 11px); letter-spacing: .1em; }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 56px; flex-wrap: wrap; }
+  .controls .label { min-width: 150px; text-align: center; color: var(--red-d); font-size: 14px; }
+  .pill[disabled] { opacity: .35; pointer-events: none; }
+  .tip { text-align: center; margin-top: 14px; font-size: 13px; color: var(--red-d); opacity: .8; }
+
+  /* ========= Process ========= */
+  .proc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
+  .card { background: var(--card); border-radius: 16px; padding: 22px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .3s; }
+  .card:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .card .n { font-size: 14px; color: var(--red-d); }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: -.01em; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: var(--red-d); }
+
+  /* ========= About statement ========= */
+  .about { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  .about .portrait { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: #e9c9bd; transform: rotate(-2deg); }
+  .about .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .about p.big { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; }
+
+  /* ========= Services ========= */
+  .services { margin-top: 28px; }
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 26px 0; border-top: 1.5px solid rgba(214,0,4,.35); align-items: baseline; }
+  .svc:last-child { border-bottom: 1.5px solid rgba(214,0,4,.35); }
+  .svc h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.4vw, 56px); line-height: 1; letter-spacing: -.02em; transition: transform .3s; }
+  .svc h3 sup { font-family: var(--sans); font-size: 12px; margin-left: 6px; vertical-align: top; position: relative; top: .5em; }
+  .svc:hover h3 { transform: translateX(10px); font-style: italic; }
+  .svc p { color: var(--red-d); max-width: 380px; }
+
+  /* ========= Listening ========= */
+  .scroller { display: flex; gap: 20px; overflow-x: auto; padding: 8px 28px 22px; margin: 36px -28px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--red) transparent; }
+  .album { flex: 0 0 190px; scroll-snap-align: start; }
+  .album .cv { width: 190px; height: 190px; border-radius: 10px; overflow: hidden; background: #e9c9bd; box-shadow: 0 8px 22px rgba(43,10,10,.18); transition: transform .3s, box-shadow .3s; }
+  .album .cv img { width: 100%; height: 100%; object-fit: cover; }
+  .album:hover .cv { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 16px 30px rgba(43,10,10,.25); }
+  .album .t { font-family: var(--serif); font-size: 21px; margin-top: 12px; line-height: 1.05; }
+  .album .a { font-size: 14px; color: var(--red-d); opacity: .85; }
+
+  /* ========= Footer ========= */
+  .cta { text-align: center; padding: 100px 0 70px; }
+  .cta h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 72px); line-height: 1.06; letter-spacing: -.02em; max-width: 900px; margin: 0 auto 36px; }
+  .cta h3 em { font-style: italic; }
+  .cta .pill { font-size: 18px; font-weight: 500; padding: 12px 28px; }
+  footer { border-top: 1.5px solid rgba(214,0,4,.35); padding: 40px 0 56px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; font-size: 15px; }
+  footer h4 { font-weight: 500; font-size: 14px; margin-bottom: 10px; opacity: .75; }
+  footer a { display: block; margin-bottom: 6px; color: var(--red-d); }
+  footer a:hover { text-decoration: underline; }
+  .sig { font-family: var(--serif); font-size: 28px; line-height: 1; }
+
+  /* ========= Reveal ========= */
+  .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  /* ========= Mobile ========= */
+  @media (max-width: 860px) {
+    .proc { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about .portrait { max-width: 340px; }
+    footer { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    nav .logo { font-size: 26px; }
+    .pill { padding: 6px 14px; font-size: 14px; }
+    .work-cols { grid-template-columns: 1fr; gap: 40px; }
+    .work-cols .col:nth-child(2) { padding-top: 0; }
+    .col { gap: 40px; }
+    .svc { grid-template-columns: 1fr; gap: 8px; }
+    .proc { grid-template-columns: 1fr; }
+    .card { min-height: 220px; }
+    section { padding: 64px 0; }
+    .scroller { padding-left: 18px; padding-right: 18px; margin-left: -18px; margin-right: -18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .book, .leaf { transition-duration: .01s; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <nav>
+<!-- Eyes cursor (desktop only) -->
+<div id="eyes" aria-hidden="true"><div class="inner"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>
+
+<nav>
+  <div class="wrap">
     <a class="logo" href="#top">Addison Kwan</a>
-    <div class="links">
-      <a href="#work">Work</a>
-      <a href="#listening">Listening</a>
-      <a href="#contact">Contact</a>
+    <div class="pills">
+      <a class="pill" href="#work">Work</a>
+      <a class="pill" href="#magazine">Magazine</a>
+      <a class="pill" href="#listening">Listening</a>
+      <a class="pill" href="#contact">Contact</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <header class="hero" id="top">
-    <h1>Hi, I'm Addison. I make things that <em>look good</em> and mean something.</h1>
-    <p>Third-year at UC Berkeley studying Media Studies and Cognitive Science. I design, write, and plan events, and I'm happiest where media, people, and music overlap.</p>
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <h1>
+        Editorial Designer
+        <span class="pic"><img src="https://picsum.photos/seed/addison-hero1/400/260" alt="" onerror="this.style.display='none'"></span>
+        <br class="d"><em>crafting</em>
+        <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 38c4 8 22 8 26 0"/><path d="M22 23v4M42 23v4"/></svg></span>
+        magazine spreads<br class="d">
+        and
+        <span class="pic"><img src="https://picsum.photos/seed/addison-hero2/400/260" alt="" onerror="this.style.display='none'"></span>
+        <em>visual stories</em>
+        <span class="smile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M19 39c4 7 22 7 26 0"/><path d="M17 26q4-6 8 0M39 26q4-6 8 0"/></svg></span>
+      </h1>
+    </div>
   </header>
 
+  <!-- ============ WORK ============ -->
   <section id="work">
-    <h2>Work</h2>
-    <p class="sub">A few places I spend my time.</p>
-    <div class="work">
-      <a href="#"><b>Berkeley B-Side Magazine</b><span>Design Lead. Layout, visual identity, and the look of each issue.</span></a>
-      <a href="#"><b>Berkeley Center for New Media</b><span>Communications &amp; Events Assistant. Storytelling, events, and the annual report.</span></a>
-      <a href="#"><b>Berkeley Residential Life</b><span>Residential Student Coordinator of Undergraduate Experience.</span></a>
-      <a href="#"><b>Freelance design</b><span>Graphic and web design for clients and campus groups.</span></a>
+    <div class="wrap">
+      <p class="eyebrow rv">Selected work</p>
+      <h2 class="rv">Things I've <em>made</em> lately.</h2>
+      <div class="work-cols">
+        <div class="col">
+          <a class="proj rv" href="#magazine"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w1/700/930" alt="" onerror="this.style.display='none'"></div><div class="name">B-Side Magazine <span>Editorial</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-11"><img src="https://picsum.photos/seed/addison-w3/800/800" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life Campaigns <span>Social</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w5/700/875" alt="" onerror="this.style.display='none'"></div><div class="name">don't trip <span>Brand</span></div></a>
+        </div>
+        <div class="col">
+          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w2/900/675" alt="" onerror="this.style.display='none'"></div><div class="name">BCNM Annual Report <span>Print</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-34"><img src="https://picsum.photos/seed/addison-w4/700/930" alt="" onerror="this.style.display='none'"></div><div class="name">Freelance Web Design <span>Web</span></div></a>
+          <a class="proj rv" href="#"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w6/900/675" alt="" onerror="this.style.display='none'"></div><div class="name">Music Marketing Strategy <span>Consulting</span></div></a>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- ============ MAGAZINE ============ -->
+  <section id="magazine">
+    <div class="wrap">
+      <div class="mag-head">
+        <div>
+          <p class="eyebrow rv">Editorial portfolio</p>
+          <h2 class="rv">Flip through <em>the spreads.</em></h2>
+        </div>
+        <p class="rv">A handful of favorite layouts, bound together. Click the page edges, use the arrows, swipe, or press ← → on your keyboard.</p>
+      </div>
+
+      <div class="stage rv">
+        <div class="book" id="book" aria-label="Interactive magazine of editorial spreads"></div>
+      </div>
+
+      <div class="controls">
+        <button class="pill" id="prev" aria-label="Previous spread">← Prev</button>
+        <span class="label" id="label">Cover</span>
+        <button class="pill solid" id="next" aria-label="Next spread">Next →</button>
+      </div>
+      <p class="tip">Swap the filler photos for your real spreads any time. See the notes at the bottom of this file.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section>
+    <div class="wrap">
+      <h2 class="rv">Shaping ideas into <em>pages</em> people keep.</h2>
+      <div class="proc">
+        <div class="card rv"><span class="n">01</span><div><h3>The Brief</h3><p>Tell me the story, the audience, and the deadline. A quick chat, no bloated meetings.</p></div></div>
+        <div class="card rv"><span class="n">02</span><div><h3>Concept &amp; Layout</h3><p>Thumbnails, type, and color studies that show the direction before anything gets polished.</p></div></div>
+        <div class="card rv"><span class="n">03</span><div><h3>Design + Code</h3><p>Print spreads or a responsive website, built with care and a little bit of play.</p></div></div>
+        <div class="card rv"><span class="n">04</span><div><h3>Review &amp; Handoff</h3><p>Final tweaks, clean files, and everything you need to publish with confidence.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="portrait rv"><img src="https://picsum.photos/seed/addison-portrait/700/875" alt="Portrait placeholder" onerror="this.style.display='none'"></div>
+      <div class="rv">
+        <p class="eyebrow">About</p>
+        <p class="big">I'm Addison, a Media Studies and Cognitive Science student at UC Berkeley who designs with curiosity and a little mischief. I love turning an idea into something people actually want to keep reading, from magazine layouts to campus campaigns to the websites that hold it all together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section>
+    <div class="wrap">
+      <h2 class="rv">Services</h2>
+      <div class="services">
+        <div class="svc rv"><h3>Editorial Design <sup>01</sup></h3><p>Magazine layouts, annual reports, and long-form print with strong grids and warm typography.</p></div>
+        <div class="svc rv"><h3>Web Design <sup>02</sup></h3><p>Clean, responsive sites and landing pages that feel like a person made them.</p></div>
+        <div class="svc rv"><h3>Brand &amp; Social <sup>03</sup></h3><p>Visual identities and content systems that stay consistent from post to poster.</p></div>
+        <div class="svc rv"><h3>Storytelling <sup>04</sup></h3><p>Communications and event storytelling that gives an audience a reason to care.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LISTENING ============ -->
   <section id="listening">
-    <h2>Currently listening</h2>
-    <p class="sub">What's on repeat right now. Click any cover to open it in Spotify.</p>
-    <div class="scroller">
-
-      <!-- HOW TO EDIT: copy one <a class="album"> block per album/song.
-           1. Change the href to your Spotify link (Spotify app → Share → Copy link).
-           2. Change the title and artist.
-           3. Optional: swap the gradient for real cover art by replacing the cover's contents with
-              <img src="covers/yourfile.jpg" alt=""> -->
-
-      <a class="album" href="https://open.spotify.com/search/Album%20One" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#c4552d,#e8a46b)">Album One</div>
-        <div class="t">Album One</div><div class="a">Artist Name</div>
-      </a>
-      <a class="album" href="https://open.spotify.com/search/Album%20Two" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#3d5a6c,#8fb3c4)">Album Two</div>
-        <div class="t">Album Two</div><div class="a">Artist Name</div>
-      </a>
-      <a class="album" href="https://open.spotify.com/search/Song%20Three" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#5b4a6e,#b79fcf)">Song Three</div>
-        <div class="t">Song Three</div><div class="a">Artist Name</div>
-      </a>
-      <a class="album" href="https://open.spotify.com/search/Album%20Four" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#4a6b4f,#a8c9a0)">Album Four</div>
-        <div class="t">Album Four</div><div class="a">Artist Name</div>
-      </a>
-      <a class="album" href="https://open.spotify.com/search/Album%20Five" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#8a3b4a,#e3939f)">Album Five</div>
-        <div class="t">Album Five</div><div class="a">Artist Name</div>
-      </a>
-      <a class="album" href="https://open.spotify.com/search/Song%20Six" target="_blank" rel="noopener">
-        <div class="cover" style="background:linear-gradient(135deg,#2a2320,#6b5a50)">Song Six</div>
-        <div class="t">Song Six</div><div class="a">Artist Name</div>
-      </a>
-
+    <div class="wrap">
+      <p class="eyebrow rv">On repeat</p>
+      <h2 class="rv">Currently <em>listening.</em></h2>
+      <div class="scroller rv" id="albums">
+        <!-- HOW TO EDIT: copy one <a class="album"> block per album/song.
+             1. Change the href to your Spotify link (Spotify → Share → Copy link).
+             2. Change the title and artist.
+             3. Replace the image src with your cover art (e.g. covers/album1.jpg). -->
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a1/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Album One</div><div class="a">Artist Name</div></a>
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a2/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Album Two</div><div class="a">Artist Name</div></a>
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a3/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Song Three</div><div class="a">Artist Name</div></a>
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a4/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Album Four</div><div class="a">Artist Name</div></a>
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a5/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Album Five</div><div class="a">Artist Name</div></a>
+        <a class="album" href="https://open.spotify.com/" target="_blank" rel="noopener"><div class="cv"><img src="https://picsum.photos/seed/addison-a6/400/400" alt="" onerror="this.style.display='none'"></div><div class="t">Song Six</div><div class="a">Artist Name</div></a>
+      </div>
     </div>
-    <p class="hint">Scroll sideways →</p>
   </section>
 
-  <footer id="contact">
-    Let's talk: <a href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">LinkedIn</a>
-  </footer>
+  <!-- ============ CTA / FOOTER ============ -->
+  <div class="cta" id="contact">
+    <div class="wrap">
+      <h3 class="rv">Let's make something <em>worth flipping through.</em></h3>
+      <a class="pill solid rv" href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">Drop a line</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <footer>
+      <div><div class="sig">Addison Kwan</div><p style="margin-top:10px;color:var(--red-d)">Editorial &amp; web design.<br>Berkeley, CA · Arcadia, CA</p></div>
+      <div><h4>Website</h4><a href="#work">Work</a><a href="#magazine">Magazine</a><a href="#about">About</a></div>
+      <div><h4>Social</h4><a href="https://www.linkedin.com/in/addisonkwan/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h4>Legal</h4><a href="#top">© 2026 Addison Kwan</a></div>
+    </footer>
+  </div>
+</main>
 
-</div>
+<script>
+/* =====================================================================
+   MAGAZINE CONTENT: edit this list to change your pages.
+   Each leaf = 2 pages (front/back). Types:
+     cover | letter | photo | quote | grid | article | colophon | toc | back
+   Swap a seed like "mag-a" for your own image path, e.g. "spreads/page3.jpg"
+   ===================================================================== */
+const img = (s, w, h) => s.includes('/') || s.includes('.') ? s : `https://picsum.photos/seed/${s}/${w}/${h}`;
+const PAGES = [
+  { t:'cover' },
+  { t:'letter' },
+  { t:'photo', src:'mag-a', title:'Golden Hour, Sproul', note:'Photo spread · B-Side Magazine' },
+  { t:'quote', text:'Good design is mostly knowing what to leave out, and then leaving it out beautifully.', who:'Studio note' },
+  { t:'grid', title:'Fall <em>Wardrobe</em>', k:'Style feature', imgs:['mag-b','mag-c','mag-d'] },
+  { t:'article', k:'Feature · Music', title:'The Sound of <em>Sunday</em>', deck:'Four friends, one cramped apartment, and the playlist that got them through finals.' },
+  { t:'photo', src:'mag-e', title:'After Hours', note:'Cover story · Issue 04' },
+  { t:'colophon' },
+  { t:'grid', title:'Small <em>Moments</em>', k:'Photo essay', imgs:['mag-f','mag-g','mag-h'] },
+  { t:'toc' },
+  { t:'photo', src:'mag-i', title:'The Last Page', note:'Closing spread' },
+  { t:'back' }
+];
+
+function pageHTML(p, n) {
+  const fol = `<span class="folio">${n === 0 || n === PAGES.length - 1 ? '' : String(n).padStart(2, '0')}</span>`;
+  switch (p.t) {
+    case 'cover': return `<div class="pg red"><div class="k">Editorial portfolio · Vol. 01</div><div style="flex:1;margin:6% 0 7%;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14)"><img src="${img('mag-cover', 600, 700)}" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)" onerror="this.style.display='none'"></div><div class="big-title">Selected<br><em>Spreads</em></div><div style="height:5%"></div><div class="small">Layouts, features &amp; photo essays<br>by Addison Kwan</div></div>`;
+    case 'letter': return `<div class="pg"><div class="k" style="color:var(--red-d)">A note from the designer</div><div class="serif-q" style="margin:8% 0 5%;color:var(--red)">Hello, and thanks for flipping through.</div><p class="small">This is a small collection of the pages I'm proudest of, from late-night layouts to features that took a whole team. Every one started as a blank grid and a question: what would make someone stop scrolling and actually read?</p><p class="small" style="margin-top:4%">Take your time. The best part of a magazine is that nobody's rushing you.</p><div class="spacer"></div><div class="serif-q" style="font-size:clamp(16px,2.4vw,30px);color:var(--red)"><em>— Addison</em></div></div>${fol}`;
+    case 'photo': return `<div class="pg photo"><img src="${img(p.src, 800, 1130)}" alt="" onerror="this.style.display='none';this.parentNode.style.background='#d9a89a'"><div class="cap"><b>${p.title}</b>${p.note}</div></div>${fol}`;
+    case 'quote': return `<div class="pg red" style="justify-content:center"><div class="k">Pull quote</div><div class="serif-q" style="margin:8% 0;font-size:clamp(22px,3.8vw,48px)">“${p.text}”</div><div class="small">${p.who}</div></div>${fol}`;
+    case 'grid': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px);margin-top:3%">${p.title}</div><div class="mini-grid">${p.imgs.map(s => `<img src="${img(s, 600, 600)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div></div>${fol}`;
+    case 'article': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(30px,5.4vw,66px);margin:4% 0 3%">${p.title}</div><p class="serif-q" style="font-size:clamp(13px,1.9vw,22px);color:var(--ink);margin-bottom:4%">${p.deck}</p><div class="small cols2 dropcap"><p>It started with a single speaker on a windowsill and a rule: no skipping, no shuffle. By the third week the apartment had its own soundtrack, and everyone could tell the time of day by the song that was playing.</p><p style="margin-top:6%">What looks like a playlist is really a diary, each track a small bookmark for a night worth remembering.</p></div></div>${fol}`;
+    case 'colophon': return `<div class="pg"><div class="k" style="color:var(--red-d)">Colophon</div><div class="spacer"></div><div class="small"><p><b>Design</b><br>Addison Kwan</p><p style="margin-top:5%"><b>Typefaces</b><br>Instrument Serif &amp; Instrument Sans</p><p style="margin-top:5%"><b>Photography</b><br>Filler images, to be replaced with the real thing</p><p style="margin-top:5%"><b>Made with</b><br>Too much coffee at Moffitt</p></div></div>${fol}`;
+    case 'toc': return `<div class="pg"><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px)">In this <em>issue</em></div><ul class="toc"><li><span>Golden Hour</span><span>P. 02</span></li><li><span>Fall Wardrobe</span><span>P. 04</span></li><li><span>The Sound of Sunday</span><span>P. 05</span></li><li><span>Small Moments</span><span>P. 08</span></li><li><span>The Last Page</span><span>P. 10</span></li></ul></div>${fol}`;
+    case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="big-title">Fin<em>.</em></div><div class="small" style="margin-top:4%">Thanks for reading.<br>Now go make something.</div></div>`;
+  }
+  return '';
+}
+
+(function () {
+  const book = document.getElementById('book');
+  const N = PAGES.length / 2;
+  const leaves = [];
+  for (let i = 0; i < N; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    const fi = i * 2, bi = i * 2 + 1;
+    leaf.innerHTML = `<div class="face front">${pageHTML(PAGES[fi], fi)}</div><div class="face back">${pageHTML(PAGES[bi], bi)}</div>`;
+    book.appendChild(leaf);
+    leaves.push(leaf);
+  }
+  let pos = 0; // number of flipped leaves
+  const label = document.getElementById('label');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+
+  function zs() { leaves.forEach((l, i) => { l.style.zIndex = i < pos ? i : N - i; }); }
+  function render() {
+    leaves.forEach((l, i) => l.classList.toggle('flipped', i < pos));
+    book.classList.toggle('mid', pos > 0 && pos < N);
+    book.classList.toggle('end', pos === N);
+    label.textContent = pos === 0 ? 'Cover' : pos === N ? 'Back cover' : `Pages ${2 * pos - 1}–${2 * pos}`;
+    prev.disabled = pos === 0; next.disabled = pos === N;
+  }
+  function go(d) {
+    const np = Math.max(0, Math.min(N, pos + d));
+    if (np === pos) return;
+    const moving = leaves[d > 0 ? pos : pos - 1];
+    moving.style.zIndex = N + 2; // keep the turning page on top
+    pos = np; render();
+    setTimeout(zs, 900);
+  }
+  zs(); render();
+  next.onclick = () => go(1); prev.onclick = () => go(-1);
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  let sx = 0, sy = 0;
+  book.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  book.addEventListener('pointerup', e => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+      const r = book.getBoundingClientRect();
+      go(e.clientX > r.left + r.width / 2 ? 1 : -1);
+    }
+  });
+})();
+
+/* ---------- Scroll reveal ---------- */
+(function () {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ---------- Cute eyes cursor ---------- */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement, eyes = document.getElementById('eyes');
+  root.classList.add('has-eyes');
+  const pupils = eyes.querySelectorAll('.eye b');
+  let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, ppx = 0, ppy = 0, idle = 0, t = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; idle = 0; eyes.style.opacity = 1; }, { passive: true });
+  document.addEventListener('mouseleave', () => eyes.style.opacity = 0);
+  document.addEventListener('mouseenter', () => eyes.style.opacity = 1);
+  addEventListener('pointerdown', () => eyes.classList.add('down'));
+  addEventListener('pointerup', () => eyes.classList.remove('down'));
+  document.addEventListener('mouseover', e => eyes.classList.toggle('big', !!e.target.closest('a, button, .book')));
+  (function blink() { eyes.classList.add('blink'); setTimeout(() => eyes.classList.remove('blink'), 130); setTimeout(blink, 2200 + Math.random() * 3800); })();
+  function tick() {
+    t += 0.016; idle += 0.016;
+    x += (mx - x) * 0.22; y += (my - y) * 0.22;
+    eyes.style.transform = `translate(${x - 24}px, ${y - 11}px)`;
+    let tx = (mx - x), ty = (my - y);
+    const d = Math.hypot(tx, ty);
+    if (d > 0.5) { const k = Math.min(d / 5, 1) * 3.4; tx = tx / d * k; ty = ty / d * k; } else { tx = 0; ty = 0; }
+    if (idle > 2.2) { tx = Math.sin(t * 0.9) * 3; ty = Math.cos(t * 0.7) * 2.4; } // looks around when you stop
+    ppx += (tx - ppx) * 0.2; ppy += (ty - ppy) * 0.2;
+    pupils.forEach(p => { p.style.setProperty('--px', ppx.toFixed(2) + 'px'); p.style.setProperty('--py', ppy.toFixed(2) + 'px'); });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
 </body>
 </html>
