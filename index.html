@@ -51,7 +51,7 @@
   html.has-eyes, html.has-eyes * { cursor: none !important; }
   #star { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; display: none; opacity: 0; transition: opacity .25s; will-change: transform; }
   html.has-eyes #star { display: block; }
-  #star .inner { position: relative; width: 58px; height: 58px; transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
+  #star .inner { position: relative; width: 44px; height: 44px; transition: transform .25s cubic-bezier(.3,1.7,.5,1); }
   #star.big .inner { transform: scale(1.3); }
   #star.down .inner { transform: scale(.85); }
   #star svg { width: 100%; height: 100%; overflow: visible; }
@@ -160,7 +160,7 @@
   .mag-head p { max-width: 340px; color: var(--red-d); }
   .stage { position: relative; z-index: 1; margin: 56px auto 0; perspective: 2400px; width: min(1000px, 94vw); overflow-x: clip; padding-bottom: 40px; }
   .book {
-    position: relative; width: 100%; aspect-ratio: 1.42 / 1; transform-style: preserve-3d;
+    position: relative; width: 100%; aspect-ratio: 17 / 11; transform-style: preserve-3d;
     transition: transform .9s cubic-bezier(.645,.045,.355,1);
     transform: translateX(-25%); user-select: none; -webkit-user-select: none; touch-action: pan-y;
   }
@@ -532,16 +532,16 @@
 const img = (s, w, h) => s.includes('/') || s.includes('.') ? s : `https://picsum.photos/seed/${s}/${w}/${h}`;
 const PAGES = [
   { t:'cover' },
-  { t:'letter' },
-  { t:'photo', src:'mag-a', title:'Golden Hour, Sproul', note:'Photo spread · B-Side Magazine' },
-  { t:'quote', text:'Good design is mostly knowing what to leave out, and then leaving it out beautifully.', who:'Studio note' },
-  { t:'grid', title:'Fall <em>Wardrobe</em>', k:'Style feature', imgs:['mag-b','mag-c','mag-d'] },
-  { t:'article', k:'Feature · Music', title:'The Sound of <em>Sunday</em>', deck:'Four friends, one cramped apartment, and the playlist that got them through finals.' },
-  { t:'photo', src:'mag-e', title:'After Hours', note:'Cover story · Issue 04' },
-  { t:'colophon' },
-  { t:'grid', title:'Small <em>Moments</em>', k:'Photo essay', imgs:['mag-f','mag-g','mag-h'] },
-  { t:'toc' },
-  { t:'photo', src:'mag-i', title:'The Last Page', note:'Closing spread' },
+  { t:'img', src:'images/mag/ezra-1.jpg' },
+  { t:'img', src:'images/mag/ezra-2.jpg' },
+  { t:'img', src:'images/mag/yyy-1.jpg' },
+  { t:'img', src:'images/mag/yyy-2.jpg' },
+  { t:'img', src:'images/mag/yami-1.jpg' },
+  { t:'img', src:'images/mag/yami-2.jpg' },
+  { t:'img', src:'images/mag/kt-1.jpg' },
+  { t:'img', src:'images/mag/kt-2.jpg' },
+  { t:'img', src:'images/mag/kt-3.jpg' },
+  { t:'img', src:'images/mag/kt-4.jpg' },
   { t:'back' }
 ];
 
@@ -550,13 +550,14 @@ function pageHTML(p, n) {
   switch (p.t) {
     case 'cover': return `<div class="pg red"><div class="k">Editorial portfolio · Vol. 01</div><div style="flex:1;margin:6% 0 7%;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14)"><img src="${img('mag-cover', 600, 700)}" alt="" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)" onerror="this.style.display='none'"></div><div class="big-title">Selected<br><em>Spreads</em></div><div style="height:5%"></div><div class="small">Layouts, features &amp; photo essays<br>by Addison Kwan</div></div>`;
     case 'letter': return `<div class="pg"><div class="k" style="color:var(--red-d)">A note from the designer</div><div class="serif-q" style="margin:8% 0 5%;color:var(--red)">Hello, and thanks for flipping through.</div><p class="small">Most of these pages started as posters, zines, and features for live music. I like the part of the industry where a good story, a good layout, and a good lineup all land on the same night.</p><p class="small" style="margin-top:4%">Take your time. The best part of a magazine is that nobody&#39;s rushing you.</p><div class="spacer"></div><div class="serif-q" style="font-size:clamp(16px,2.4vw,30px);color:var(--red)"><em>— Addison</em></div></div>${fol}`;
+    case 'img': return `<div class="pg photo"><img src="${p.src}" alt="Editorial spread, page ${n}"></div>`;
     case 'photo': return `<div class="pg photo"><img src="${img(p.src, 800, 1130)}" alt="" onerror="this.style.display='none';this.parentNode.style.background='#e6a9b8'"><div class="cap"><b>${p.title}</b>${p.note}</div></div>${fol}`;
     case 'quote': return `<div class="pg red" style="justify-content:center"><div class="k">Pull quote</div><div class="serif-q" style="margin:8% 0;font-size:clamp(22px,3.8vw,48px)">“${p.text}”</div><div class="small">${p.who}</div></div>${fol}`;
     case 'grid': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px);margin-top:3%">${p.title}</div><div class="mini-grid">${p.imgs.map(s => `<img src="${img(s, 600, 600)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div></div>${fol}`;
     case 'article': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(30px,5.4vw,66px);margin:4% 0 3%">${p.title}</div><p class="serif-q" style="font-size:clamp(13px,1.9vw,22px);color:var(--ink);margin-bottom:4%">${p.deck}</p><div class="small cols2 dropcap"><p>It started with a single speaker on a windowsill and a rule: no skipping, no shuffle. By the third week the apartment had its own soundtrack, and everyone could tell the time of day by the song that was playing.</p><p style="margin-top:6%">What looks like a playlist is really a diary, each track a small bookmark for a night worth remembering.</p></div></div>${fol}`;
     case 'colophon': return `<div class="pg"><div class="k" style="color:var(--red-d)">Colophon</div><div class="spacer"></div><div class="small"><p><b>Design</b><br>Addison Kwan</p><p style="margin-top:5%"><b>Typefaces</b><br>Instrument Serif &amp; Instrument Sans</p><p style="margin-top:5%"><b>Photography</b><br>Filler images, to be replaced with the real thing</p><p style="margin-top:5%"><b>Made with</b><br>Too much coffee at Moffitt</p></div></div>${fol}`;
     case 'toc': return `<div class="pg"><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px)">In this <em>issue</em></div><ul class="toc"><li><span>Golden Hour</span><span>P. 02</span></li><li><span>Fall Wardrobe</span><span>P. 04</span></li><li><span>The Sound of Sunday</span><span>P. 05</span></li><li><span>Small Moments</span><span>P. 08</span></li><li><span>The Last Page</span><span>P. 10</span></li></ul></div>${fol}`;
-    case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="big-title">Fin<em>.</em></div><div class="small" style="margin-top:4%">Thanks for reading.<br>Now go make something.</div></div>`;
+    case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="k">Editorial portfolio · Vol. 01</div><div class="spacer"></div><div class="big-title" style="font-size:clamp(28px,5vw,60px)">Addison <em>Kwan</em></div><div class="small" style="margin-top:4%">Design &amp; communications<br>addisontkwan@gmail.com</div></div>`;
   }
   return '';
 }
@@ -644,7 +645,7 @@ function pageHTML(p, n) {
     const px = x, py = y;
     x += (mx - x) * 0.2; y += (my - y) * 0.2;
     const vx = x - px, vy = y - py;
-    star.style.transform = `translate(${x - 29}px, ${y - 29}px)`;
+    star.style.transform = `translate(${x - 22}px, ${y - 22}px)`;
     const target = Math.max(-26, Math.min(26, vx * 2.2)) + (idle > 1.5 ? Math.sin(t * 2.2) * 6 : 0);
     rot += (target - rot) * 0.15;
     svg.style.rotate = rot.toFixed(2) + 'deg';
