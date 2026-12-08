@@ -397,7 +397,7 @@
       <h2 class="rv">Flyers, features &amp; <em>campaigns.</em></h2>
       <div class="work-grid">
         <a class="proj rv" href="#work" data-work="bside"><div class="ph r-45 slides"><img class="sl on" src="images/bside-femmes-in-folk.jpg" alt="B-Side Femmes in Folk event flyer"><img class="sl" src="images/bside-photo-zine.jpg" alt="B-Side photo zine spread" loading="lazy"><div class="sdots"></div></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
-        <a class="proj rv" href="#work" data-work="bcnm"><div class="ph r-45 slides"><img class="sl on" src="images/bcnm-ai-disability.jpg" alt="AI & Disability roundtable poster"><img class="sl" src="images/bcnm-building-worlds.jpg" alt="Building Worlds info session flyer" loading="lazy"><img class="sl wide" src="images/bcnm-storytelling.jpg" alt="Digital storytelling workshop imagery" loading="lazy"><div class="sdots"></div></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
+        <a class="proj rv" href="#work" data-work="bcnm"><div class="ph r-45 slides"><img class="sl on" src="images/bcnm-pitfalls.jpg" alt="Promise and Pitfalls of Inclusive Design and Disability Technology event flyer"><img class="sl" src="images/bcnm-building-worlds.jpg" alt="Building Worlds info session flyer" loading="lazy"><img class="sl wide" src="images/bcnm-storytelling.jpg" alt="Digital storytelling workshop imagery" loading="lazy"><img class="sl" src="images/bcnm-grants.jpg" alt="BCNM grants graphic" loading="lazy"><img class="sl" src="images/bcnm-bomb.jpg" alt="The Bomb in/and/out of the Archive lecture flyer" loading="lazy"><img class="sl" src="images/bcnm-ai-disability.jpg" alt="AI and Disability roundtable event flyer" loading="lazy"><div class="sdots"></div></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
         <a class="proj rv" href="#work" data-work="reslife"><div class="ph r-45 slides"><img class="sl on" src="images/reslife-kickoff.jpg" alt="Residential Life Back-to-School Kick-Off schedule"><img class="sl" src="images/reslife-ra-hiring.jpg" alt="Join the Residential Life team RA recruitment graphic" loading="lazy"><img class="sl" src="images/reslife-newsletter.jpg" alt="Weekly newsletter promo graphic" loading="lazy"><img class="sl" src="images/reslife-move-in-flyer.jpg" alt="Move-in flyer" loading="lazy"><img class="sl" src="images/reslife-bloom-fridge.jpg" alt="BLOOM theme program fridge feature" loading="lazy"><div class="sdots"></div></div><div class="name">Residential Life <span>Newsletter &amp; social, 9,000+ students</span></div></a>
         <a class="proj rv" href="#work" data-work="ytm"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
         <a class="proj rv" href="#work" data-work="personal"><div class="ph r-45 slides"><img class="sl on" src="images/lunar-vacation-poster.jpg" alt="Album poster design for Lunar Vacation"><img class="sl wide" src="images/personal-superb-mock-flyer.jpg" alt="Mock ASUC SUPERB concert flyer" loading="lazy"><div class="sdots"></div></div><div class="name">Personal Projects <span>Personal design projects</span></div></a>
@@ -776,12 +776,15 @@ document.querySelectorAll('.slides').forEach(box => {
   const SOON = 'Work samples coming soon.';
   const WORKS = {
     bside: { title: 'B-Side Magazine', items: [
-      { src: 'images/bside-femmes-in-folk.jpg', cap: 'Femmes in Folk: event flyer for a fundraiser supporting Bay Area Girls Rock Camp.' },
-      { src: 'images/bside-photo-zine.jpg', cap: 'School\u2019s Out: photo zine spread.' } ] },
+      { src: 'images/bside-femmes-in-folk.jpg', cap: 'Event flyer for Femmes in Folk, a fundraiser supporting Bay Area Girls Rock Camp.' },
+      { src: 'images/bside-photo-zine.jpg', cap: 'Photo zine spread for School\u2019s Out.' } ] },
     bcnm: { title: 'BCNM', items: [
-      { src: 'images/bcnm-ai-disability.jpg', cap: 'AI & Disability: a roundtable discussion. Event poster.' },
-      { src: 'images/bcnm-building-worlds.jpg', cap: 'Building Worlds: writing and drawing for digital storytelling. Info session flyer.' },
-      { src: 'images/bcnm-storytelling.jpg', cap: 'Summer animation workshop on digital storytelling. I developed the theme and imagery, and it was led by Dr. Yairamaren Maldonado, founder of Escritura P\u00fablica, and Tim Evatt, a Pixar designer (Inside Out 2, Coco, Soul).' } ] },
+      { src: 'images/bcnm-pitfalls.jpg', cap: 'Event flyer for a discussion on inclusive design and disability technology.' },
+      { src: 'images/bcnm-building-worlds.jpg', cap: 'Info session flyer for Building Worlds, a digital storytelling program.' },
+      { src: 'images/bcnm-storytelling.jpg', cap: 'Summer animation workshop on digital storytelling. I developed the theme and imagery, and it was led by Dr. Yairamaren Maldonado, founder of Escritura P\u00fablica, and Tim Evatt, a Pixar designer (Inside Out 2, Coco, Soul).' },
+      { src: 'images/bcnm-grants.jpg', cap: 'Graphic announcing BCNM undergraduate grants and fellowships.' },
+      { src: 'images/bcnm-bomb.jpg', cap: 'Event flyer for an Art, Technology & Culture Colloquium lecture.' },
+      { src: 'images/bcnm-ai-disability.jpg', cap: 'Event flyer for a roundtable discussion on AI and disability.' } ] },
     reslife: { title: 'Residential Life', items: [
       { src: 'images/reslife-kickoff.jpg', cap: 'Welcome event for incoming residents.' },
       { src: 'images/reslife-ra-hiring.jpg', cap: 'Student employment opportunity information.' },
@@ -790,7 +793,7 @@ document.querySelectorAll('.slides').forEach(box => {
       { src: 'images/reslife-bloom-fridge.jpg', cap: 'Asian American theme program feature.' } ] },
     ytm: { title: 'YouTube Music, Apple Music & Avid', items: [ { src: 'https://picsum.photos/seed/addison-w7/800/900', cap: SOON } ] },
     personal: { title: 'Personal Projects', items: [
-      { src: 'images/lunar-vacation-poster.jpg', cap: 'Lunar Vacation: album poster design.' },
+      { src: 'images/lunar-vacation-poster.jpg', cap: 'Album poster design for Lunar Vacation.' },
       { src: 'images/personal-superb-mock-flyer.jpg', cap: 'Mock event flyer for an ASUC SUPERB concert.' } ] }
   };
   const v = document.getElementById('viewer'), im = document.getElementById('vimg'), vt = document.getElementById('vt'), vc = document.getElementById('vc'), vn = document.getElementById('vn');
