@@ -127,6 +127,7 @@
   .slides { position: relative; }
   .slides img.sl { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .slides img.sl.on { opacity: 1; }
+  .slides img.sl.wide { object-fit: contain; background: #fdeef2; }
   .sdots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
   .sdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(60,20,40,.25); }
   .sdots i.on { background: var(--red); box-shadow: 0 0 0 1px #fff; }
@@ -394,7 +395,7 @@
       <h2 class="rv">Flyers, features &amp; <em>campaigns.</em></h2>
       <div class="work-grid">
         <a class="proj rv" href="#work" data-work="bside"><div class="ph r-45 slides"><img class="sl on" src="images/bside-femmes-in-folk.jpg" alt="B-Side Femmes in Folk event flyer"><img class="sl" src="images/bside-photo-zine.jpg" alt="B-Side photo zine spread" loading="lazy"><div class="sdots"></div></div><div class="name">B-Side Magazine <span>Live event promo &amp; merch</span></div></a>
-        <a class="proj rv" href="#work" data-work="bcnm"><div class="ph r-45 slides"><img class="sl on" src="images/bcnm-ai-disability.jpg" alt="AI & Disability roundtable poster"><img class="sl" src="images/bcnm-building-worlds.jpg" alt="Building Worlds info session flyer" loading="lazy"><img class="sl" src="images/bcnm-storytelling-1.jpg" alt="Digital storytelling social post, slide 1" loading="lazy"><img class="sl" src="images/bcnm-storytelling-2.jpg" alt="Digital storytelling social post, slide 2" loading="lazy"><img class="sl" src="images/bcnm-storytelling-3.jpg" alt="Digital storytelling social post, slide 3" loading="lazy"><img class="sl" src="images/bcnm-storytelling-4.jpg" alt="Digital storytelling social post, slide 4" loading="lazy"><div class="sdots"></div></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
+        <a class="proj rv" href="#work" data-work="bcnm"><div class="ph r-45 slides"><img class="sl on" src="images/bcnm-ai-disability.jpg" alt="AI & Disability roundtable poster"><img class="sl" src="images/bcnm-building-worlds.jpg" alt="Building Worlds info session flyer" loading="lazy"><img class="sl wide" src="images/bcnm-storytelling.jpg" alt="Digital storytelling workshop imagery" loading="lazy"><div class="sdots"></div></div><div class="name">BCNM <span>Flyers, web writing &amp; annual report</span></div></a>
         <a class="proj rv" href="#work" data-work="reslife"><div class="ph r-45"><img src="https://picsum.photos/seed/addison-w6/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">Residential Life <span>Newsletter &amp; social, 9,000+ students</span></div></a>
         <a class="proj rv" href="#work" data-work="ytm"><div class="ph r-43"><img src="https://picsum.photos/seed/addison-w7/800/900" alt="" onerror="this.style.display='none'"></div><div class="name">YouTube Music, Apple Music &amp; Avid <span>Marketing strategy</span></div></a>
         <a class="proj rv" href="#work" data-work="personal"><div class="ph r-45"><img src="images/lunar-vacation-poster.jpg" alt="Album poster design for Lunar Vacation" onerror="this.style.display='none'"></div><div class="name">Personal Projects <span>Personal design projects</span></div></a>
@@ -770,10 +771,7 @@ document.querySelectorAll('.slides').forEach(box => {
     bcnm: { title: 'BCNM', items: [
       { src: 'images/bcnm-ai-disability.jpg', cap: 'AI & Disability: a roundtable discussion. Event poster.' },
       { src: 'images/bcnm-building-worlds.jpg', cap: 'Building Worlds: writing and drawing for digital storytelling. Info session flyer.' },
-      { src: 'images/bcnm-storytelling-1.jpg', cap: 'Digital storytelling social carousel (1 of 4).' },
-      { src: 'images/bcnm-storytelling-2.jpg', cap: 'Digital storytelling social carousel (2 of 4).' },
-      { src: 'images/bcnm-storytelling-3.jpg', cap: 'Digital storytelling social carousel (3 of 4).' },
-      { src: 'images/bcnm-storytelling-4.jpg', cap: 'Digital storytelling social carousel (4 of 4).' } ] },
+      { src: 'images/bcnm-storytelling.jpg', cap: 'Summer animation workshop on digital storytelling. I developed the theme and imagery, and it was led by Dr. Yairamaren Maldonado, founder of Escritura P\u00fablica, and Tim Evatt, a Pixar designer (Inside Out 2, Coco, Soul).' } ] },
     reslife: { title: 'Residential Life', items: [ { src: 'https://picsum.photos/seed/addison-w6/800/900', cap: SOON } ] },
     ytm: { title: 'YouTube Music, Apple Music & Avid', items: [ { src: 'https://picsum.photos/seed/addison-w7/800/900', cap: SOON } ] },
     personal: { title: 'Personal Projects', items: [
