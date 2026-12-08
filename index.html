@@ -536,12 +536,16 @@ const PAGES = [
   { t:'img', src:'images/mag/ezra-2.jpg' },
   { t:'img', src:'images/mag/yyy-1.jpg' },
   { t:'img', src:'images/mag/yyy-2.jpg' },
-  { t:'img', src:'images/mag/yami-1.jpg' },
-  { t:'img', src:'images/mag/yami-2.jpg' },
+  { t:'img', src:'images/mag/ig-1.jpg' },
+  { t:'img', src:'images/mag/ig-2.jpg' },
+  { t:'img', src:'images/mag/ig-3.jpg' },
+  { t:'img', src:'images/mag/ig-4.jpg' },
   { t:'img', src:'images/mag/kt-1.jpg' },
   { t:'img', src:'images/mag/kt-2.jpg' },
   { t:'img', src:'images/mag/kt-3.jpg' },
   { t:'img', src:'images/mag/kt-4.jpg' },
+  { t:'credits' },
+  { t:'img', src:'images/mag/crossword.jpg' },
   { t:'back' }
 ];
 
@@ -555,6 +559,7 @@ function pageHTML(p, n) {
     case 'quote': return `<div class="pg red" style="justify-content:center"><div class="k">Pull quote</div><div class="serif-q" style="margin:8% 0;font-size:clamp(22px,3.8vw,48px)">“${p.text}”</div><div class="small">${p.who}</div></div>${fol}`;
     case 'grid': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px);margin-top:3%">${p.title}</div><div class="mini-grid">${p.imgs.map(s => `<img src="${img(s, 600, 600)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div></div>${fol}`;
     case 'article': return `<div class="pg"><div class="k" style="color:var(--red-d)">${p.k}</div><div class="big-title" style="color:var(--red);font-size:clamp(30px,5.4vw,66px);margin:4% 0 3%">${p.title}</div><p class="serif-q" style="font-size:clamp(13px,1.9vw,22px);color:var(--ink);margin-bottom:4%">${p.deck}</p><div class="small cols2 dropcap"><p>It started with a single speaker on a windowsill and a rule: no skipping, no shuffle. By the third week the apartment had its own soundtrack, and everyone could tell the time of day by the song that was playing.</p><p style="margin-top:6%">What looks like a playlist is really a diary, each track a small bookmark for a night worth remembering.</p></div></div>${fol}`;
+    case 'credits': return `<div class="pg"><div class="k" style="color:var(--red-d)">Credits</div><div class="spacer"></div><div class="small"><p><b>Layout &amp; design</b><br>Addison Kwan</p><p style="margin-top:5%"><b>Publication</b><br>Berkeley B-Side Magazine</p><p style="margin-top:5%"><b>Spreads</b><br>Fall 2025 – Spring 2026 issues</p></div></div>`;
     case 'colophon': return `<div class="pg"><div class="k" style="color:var(--red-d)">Colophon</div><div class="spacer"></div><div class="small"><p><b>Design</b><br>Addison Kwan</p><p style="margin-top:5%"><b>Typefaces</b><br>Instrument Serif &amp; Instrument Sans</p><p style="margin-top:5%"><b>Photography</b><br>Filler images, to be replaced with the real thing</p><p style="margin-top:5%"><b>Made with</b><br>Too much coffee at Moffitt</p></div></div>${fol}`;
     case 'toc': return `<div class="pg"><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px)">In this <em>issue</em></div><ul class="toc"><li><span>Golden Hour</span><span>P. 02</span></li><li><span>Fall Wardrobe</span><span>P. 04</span></li><li><span>The Sound of Sunday</span><span>P. 05</span></li><li><span>Small Moments</span><span>P. 08</span></li><li><span>The Last Page</span><span>P. 10</span></li></ul></div>${fol}`;
     case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="k">Editorial portfolio · Vol. 01</div><div class="spacer"></div><div class="big-title" style="font-size:clamp(28px,5vw,60px)">Addison <em>Kwan</em></div><div class="small" style="margin-top:4%">Design &amp; communications<br>addisontkwan@gmail.com</div></div>`;
