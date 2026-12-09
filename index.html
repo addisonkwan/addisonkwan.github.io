@@ -119,14 +119,14 @@
   h2 em { font-style: italic; }
 
   /* ========= Work (staggered) ========= */
-  .work-grid { column-count: 3; column-gap: 40px; margin-top: 48px; }
-  .work-grid .proj { break-inside: avoid; margin-bottom: 44px; display: block; }
+  .work-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 40px; margin-top: 48px; }
+  .work-grid .proj { display: block; flex: 0 0 calc((100% - 80px) / 3); min-width: 0; }
   .work-cols { display: grid; }
   .work-cols .col:nth-child(2) { padding-top: 150px; }
   .col { display: flex; flex-direction: column; gap: 64px; }
   .proj .ph { border-radius: 14px; overflow: hidden; background: #f3cdd5; }
   .proj img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .proj:hover img { transform: scale(1.06); }
+  .proj:hover img { transform: scale(1.025); }
   .proj .name { font-family: var(--serif); font-size: 22px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
   .proj .name span { font-family: var(--sans); font-size: 14px; color: var(--red-d); opacity: .8; align-self: center; }
   .slides { position: relative; }
@@ -134,7 +134,8 @@
   .slides img.sl.on { opacity: 1; }
   .slides img.sl.wide { object-fit: contain; background: #fdeef2; }
   .sdots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
-  .sdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(60,20,40,.25); }
+  .sdots i { cursor: pointer; position: relative; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(60,20,40,.25); }
+  .sdots i::before { content: ''; position: absolute; inset: -7px; }
   .sdots i.on { background: var(--red); box-shadow: 0 0 0 1px #fff; }
   .r-34 { aspect-ratio: 3/4; } .r-43 { aspect-ratio: 4/3; } .r-11 { aspect-ratio: 1/1; } .r-45 { aspect-ratio: 4/5; }
 
@@ -302,7 +303,7 @@
 
   /* ========= Mobile ========= */
   @media (max-width: 860px) {
-    .work-grid { column-count: 2; }
+    .work-grid .proj { flex-basis: calc((100% - 40px) / 2); }
     .proc { grid-template-columns: 1fr 1fr; }
     .skill-groups { grid-template-columns: 1fr 1fr; }
     .about { grid-template-columns: 1fr; }
@@ -313,7 +314,7 @@
     .wrap { padding: 0 18px; }
     nav .logo { font-size: 26px; }
     .pill { padding: 6px 14px; font-size: 14px; }
-    .work-grid { column-count: 1; }
+    .work-grid .proj { flex-basis: 100%; }
     .svc { grid-template-columns: 1fr; gap: 8px; }
     .proc { grid-template-columns: 1fr; }
     .skill-groups { grid-template-columns: 1fr; }
@@ -769,11 +770,10 @@ function pageHTML(p, n) {
 /* ---------- Work card slideshows ---------- */
 document.querySelectorAll('.slides').forEach(box => {
   const imgs = [...box.querySelectorAll('img.sl')], dots = box.querySelector('.sdots');
-  imgs.forEach(() => dots.appendChild(document.createElement('i')));
+  imgs.forEach((_, j) => { const d = document.createElement('i'); d.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(j); }); dots.appendChild(d); });
   let k = 0;
   const show = (n) => { k = (n + imgs.length) % imgs.length; imgs.forEach((im, j) => im.classList.toggle('on', j === k)); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
   show(0);
-  let t = setInterval(() => show(k + 1), 3800);
 });
 
 /* ---------- Work viewer (edit captions here) ---------- */
