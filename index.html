@@ -413,7 +413,7 @@
           <p class="eyebrow rv">Editorial &amp; print</p>
           <h2 class="rv">Take a little <em>peek inside.</em></h2>
         </div>
-        <p class="rv">A tiny zine of editorial spreads I designed. The layout and design are mine; the writing belongs to the authors. Click a page edge, tap the arrows, swipe, or use ← → to turn the pages.</p>
+        <p class="rv">A tiny zine of editorial spreads I designed. Click a page edge, tap the arrows, swipe, or use ← → to turn the pages.</p>
       </div>
 
       <div class="stage rv">
@@ -556,7 +556,7 @@ const PAGES = [
 function pageHTML(p, n) {
   const fol = `<span class="folio">${n === 0 || n === PAGES.length - 1 ? '' : String(n).padStart(2, '0')}</span>`;
   switch (p.t) {
-    case 'cover': return `<div class="pg red"><div class="k">Editorial portfolio · Vol. 01</div><div style="flex:1;min-height:0;margin:6% 0 7%;border-radius:4px;overflow:hidden;background:#241a1c;display:flex;align-items:center"><img src="images/bside-zine-guitar.jpg" alt="Zine page: hand-drawn pink border over a bass guitar photo" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div><div class="big-title">Selected<br><em>Spreads</em></div><div style="height:5%"></div><div class="small">Editorial layout &amp; design<br>by Addison Kwan</div></div>`;
+    case 'cover': return `<div class="pg red"><div style="margin:0 0 auto;border-radius:4px;overflow:hidden;line-height:0"><img src="images/bside-zine-guitar.jpg" alt="Zine page: hand-drawn pink border over a bass guitar photo" style="width:100%;height:auto;display:block"></div><div class="big-title">Selected<br><em>Spreads</em></div><div style="height:5%"></div><div class="small">Editorial layout &amp; design<br>by Addison Kwan</div></div>`;
     case 'letter': return `<div class="pg"><div class="k" style="color:var(--red-d)">A note from the designer</div><div class="serif-q" style="margin:8% 0 5%;color:var(--red)">Hello, and thanks for flipping through.</div><p class="small">Most of these pages started as posters, zines, and features for live music. I like the part of the industry where a good story, a good layout, and a good lineup all land on the same night.</p><p class="small" style="margin-top:4%">Take your time. The best part of a magazine is that nobody&#39;s rushing you.</p><div class="spacer"></div><div class="serif-q" style="font-size:clamp(16px,2.4vw,30px);color:var(--red)"><em>— Addison</em></div></div>${fol}`;
     case 'img': return `<div class="pg photo"><img src="${p.src}" alt="Editorial spread, page ${n}"></div>`;
     case 'photo': return `<div class="pg photo"><img src="${img(p.src, 800, 1130)}" alt="" onerror="this.style.display='none';this.parentNode.style.background='#e6a9b8'"><div class="cap"><b>${p.title}</b>${p.note}</div></div>${fol}`;
