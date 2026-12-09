@@ -413,7 +413,7 @@
           <p class="eyebrow rv">Editorial &amp; print</p>
           <h2 class="rv">Take a little <em>peek inside.</em></h2>
         </div>
-        <p class="rv">A tiny zine of editorial spreads I designed. Click a page edge, tap the arrows, swipe, or use ← → to turn the pages.</p>
+        <p class="rv">A selection of editorial layouts I designed. Click a page edge, tap the arrows, swipe, or use ← → to turn the pages.</p>
       </div>
 
       <div class="stage rv">
@@ -566,7 +566,7 @@ function pageHTML(p, n) {
     case 'soon': return `<div class="pg" style="justify-content:center;align-items:center;text-align:center;background:#fdeef2"><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px)">More coming <em>soon!</em></div></div>`;
     case 'colophon': return `<div class="pg"><div class="k" style="color:var(--red-d)">Colophon</div><div class="spacer"></div><div class="small"><p><b>Design</b><br>Addison Kwan</p><p style="margin-top:5%"><b>Typefaces</b><br>Instrument Serif &amp; Instrument Sans</p><p style="margin-top:5%"><b>Photography</b><br>Filler images, to be replaced with the real thing</p><p style="margin-top:5%"><b>Made with</b><br>Too much coffee at Moffitt</p></div></div>${fol}`;
     case 'toc': return `<div class="pg"><div class="big-title" style="color:var(--red);font-size:clamp(28px,5vw,60px)">In this <em>issue</em></div><ul class="toc"><li><span>Golden Hour</span><span>P. 02</span></li><li><span>Fall Wardrobe</span><span>P. 04</span></li><li><span>The Sound of Sunday</span><span>P. 05</span></li><li><span>Small Moments</span><span>P. 08</span></li><li><span>The Last Page</span><span>P. 10</span></li></ul></div>${fol}`;
-    case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="k">Editorial portfolio · Vol. 01</div><div class="spacer"></div><div class="big-title" style="font-size:clamp(28px,5vw,60px)">Addison <em>Kwan</em></div><div class="small" style="margin-top:4%">Design &amp; communications<br>addisontkwan@gmail.com</div></div>`;
+    case 'back': return `<div class="pg red" style="justify-content:flex-end;align-items:flex-start"><div class="spacer"></div><div class="big-title" style="font-size:clamp(28px,5vw,60px)">Addison <em>Kwan</em></div><div class="small" style="margin-top:4%">Design &amp; communications<br>addisontkwan@gmail.com</div></div>`;
   }
   return '';
 }
